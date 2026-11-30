@@ -1,7 +1,7 @@
 import { ArrowUpRight, BellRing, Bot, Boxes, Check } from 'lucide-react'
 import { SOFTWARE } from '@/content/home'
 import { CHAT_CASE } from '@/content/chatCase'
-import { FIXFLOW_URL } from '@/site'
+import { AI_WORKSHOP_URL, FIXFLOW_URL } from '@/site'
 import { Section } from '@/components/Section'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ChatCase } from '@/components/ChatCase'
@@ -51,11 +51,25 @@ export function Software() {
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-6 py-3 text-center font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
-              Ve FixFlow, nuestro software para talleres de reparación de celulares
+              Conoce FixFlow
               <ArrowUpRight className="size-5 shrink-0" aria-hidden />
               <span className="sr-only">(se abre en otra pestaña)</span>
             </a>
-            <WhatsAppButton topic="software" variant="secondary">Platiquemos tu proyecto</WhatsAppButton>
+            {/* The sales line, never Systel's repair WhatsApp. */}
+            <WhatsAppButton topic="ventas" variant="secondary">Quiero información</WhatsAppButton>
+            {/* Shows up once AI_WORKSHOP_URL (src/site.ts) points to the sign-up form. */}
+            {AI_WORKSHOP_URL && (
+              <a
+                href={AI_WORKSHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 border border-line px-6 py-3 text-center font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                Taller gratis de IA
+                <ArrowUpRight className="size-5 shrink-0" aria-hidden />
+                <span className="sr-only">(se abre en otra pestaña)</span>
+              </a>
+            )}
           </div>
         </div>
         <ChatCase />

@@ -12,13 +12,20 @@ export const TAGLINE = 'Reparación de celulares a domicilio en Monterrey'
 
 export const WHATSAPP_NUMBER = '522298519108'
 export const WHATSAPP_DISPLAY = '+52 229 851 9108'
+/**
+ * Sales line for software, AI and FixFlow (owner, 2026-11-30): a personal WhatsApp that takes no
+ * regular calls. Software prospects never go to WHATSAPP_NUMBER, where FixFlow's repair bot answers.
+ */
+export const SALES_WHATSAPP_NUMBER = '528126682431'
 export const FACEBOOK_URL = 'https://www.facebook.com/systelmty/'
 /** null until the account is ready; the footer shows it as pending. */
 export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/systelmty/'
 /** Google Business Profile (service-area business, no address shown). */
 export const GOOGLE_PROFILE_URL = 'https://share.google/wL2yYKRBTq6BQGRHX'
-/** FixFlow's public landing (our own software): the only link to it, the Software e IA button (owner, 2026-11-04). */
+/** FixFlow's public landing (our own software): the only link to it, the Software e IA button "Conoce FixFlow". */
 export const FIXFLOW_URL = 'https://fixflow-two-amber.vercel.app'
+/** The free AI workshop sign-up form; null until it exists, so its button stays hidden. */
+export const AI_WORKSHOP_URL: string | null = null
 export const CONTACT_EMAIL = 'systel.ventas@gmail.com'
 
 export const HOURS_LABEL = 'Lunes a sábado, 10:00 a 19:00'
