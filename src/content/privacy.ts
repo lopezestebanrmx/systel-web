@@ -3,7 +3,7 @@
 // 2026-12-08) but no address: the full notice is shared on WhatsApp before a visit.
 import { CONTACT_EMAIL, LEGAL_NAME, OWNER_LEGAL_NAME } from '@/site'
 
-export const PRIVACY_UPDATED = '3 de noviembre de 2026'
+export const PRIVACY_UPDATED = '8 de diciembre de 2026'
 
 export const PRIVACY_SECTIONS = [
   {
