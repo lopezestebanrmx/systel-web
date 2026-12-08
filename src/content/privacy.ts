@@ -1,10 +1,17 @@
-// Short notice for the website only (owner's text, 2026-11-03). It names no person
-// and no address on purpose: the full notice is shared on WhatsApp before a visit.
-import { CONTACT_EMAIL, LEGAL_NAME } from '@/site'
+// Short notice for the website only (owner's text, 2026-11-03). It names the owner
+// as the responsible party (needed for Meta's business verification, owner,
+// 2026-12-08) but no address: the full notice is shared on WhatsApp before a visit.
+import { CONTACT_EMAIL, LEGAL_NAME, OWNER_LEGAL_NAME } from '@/site'
 
 export const PRIVACY_UPDATED = '3 de noviembre de 2026'
 
 export const PRIVACY_SECTIONS = [
+  {
+    title: 'Responsable',
+    paragraphs: [
+      `${LEGAL_NAME} es un nombre comercial de ${OWNER_LEGAL_NAME} (razón social), responsable del tratamiento de tus datos personales.`,
+    ],
+  },
   {
     title: 'Este sitio no recopila datos personales',
     paragraphs: [

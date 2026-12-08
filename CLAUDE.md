@@ -39,7 +39,7 @@ A local, offline tool that is not part of the site build and is never published 
 - Hardware line: custom desktop builds and parts; never promise home delivery or installation.
 - FixFlow is our own case. Software e IA links it once, from the button "Conoce FixFlow" (`FIXFLOW_URL` in `src/site.ts`, new tab; owner, 2026-11-30, was "Ve FixFlow, nuestro software para…"); no other links to it. Next to it, "Quiero información" (sales WhatsApp) and a hidden "Taller gratis de IA" that appears when `AI_WORKSHOP_URL` is set. `ChatCase` shows a real test chat with the assistant copied word for word from FixFlow's inbox (`src/content/chatCase.ts`): only cut messages (marked […]) and hide customer data, never reword, and keep calling it a test chat.
 - No invented numbers, years, testimonials, reviews, client logos or software prices. Unknown data goes in as a visible `<Pending what="…" />`.
-- No person's name or any address anywhere (site, code, commits, README). The privacy page stays short: no data collected, contact by WhatsApp, full notice shared by WhatsApp before a visit, ARCO requests to the contact email.
+- No address anywhere (site, code, commits, README). The only person's name allowed is the owner's legal name, `OWNER_LEGAL_NAME` in `src/site.ts`, shown as the razón social in the footer, the privacy page and the JSON-LD `legalName` (owner, 2026-12-08: Meta's business verification requires it); no other names. The privacy page stays short: no data collected, contact by WhatsApp, full notice shared by WhatsApp before a visit, ARCO requests to the contact email.
 - Copy is Spanish (es-MX, "tú"); code and comments are English.
 
 ## Branches

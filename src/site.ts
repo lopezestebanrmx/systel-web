@@ -8,6 +8,11 @@ export const SITE_URL = 'https://systel-web.vercel.app'
 export const BRAND = 'Systel'
 /** Name in the schema and the legal text. Never "Systel MX". */
 export const LEGAL_NAME = 'Systel MTY'
+/**
+ * Owner's legal name (persona física), written exactly as in the Meta business
+ * verification form, which requires it on the site (owner, 2026-12-08).
+ */
+export const OWNER_LEGAL_NAME = 'Esteban Rafael de Jesus Lopez Ojeda'
 export const TAGLINE = 'Reparación de celulares a domicilio en Monterrey'
 
 export const WHATSAPP_NUMBER = '522298519108'
@@ -62,6 +67,7 @@ export function localBusinessJsonLd() {
     '@type': 'LocalBusiness',
     '@id': `${SITE_URL}/#negocio`,
     name: LEGAL_NAME,
+    legalName: OWNER_LEGAL_NAME,
     alternateName: BRAND,
     description: PAGES.home.description,
     url: `${SITE_URL}/`,
