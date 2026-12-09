@@ -47,25 +47,32 @@ export const FIXFLOW = {
 export const FIXFLOW_IDEAS = {
   title: 'La misma idea, para otros negocios',
   intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende a sus clientes por chat. Algunos ejemplos:',
+  /** First and largest (owner, 2026-12-09): medical offices get priority. */
+  featured: {
+    title: 'Consultorios médicos',
+    text: 'El asistente atiende a los pacientes por WhatsApp a cualquier hora, para que el consultorio no pierda citas por no contestar a tiempo.',
+    points: [
+      'Agenda y confirma citas en los horarios libres del consultorio',
+      'Manda recordatorios antes de la consulta',
+      'Contesta dudas sobre horarios y costos',
+    ],
+  },
+  /** In this order; the barbershop stays last (owner, 2026-12-09). */
   items: [
-    {
-      title: 'Barberías',
-      text: 'Agenda cortes en los horarios libres de cada barbero y manda recordatorios antes de la cita.',
-    },
-    {
-      title: 'Consultorios médicos',
-      text: 'Agenda y confirma citas, recuerda la consulta y contesta dudas sobre horarios y costos.',
-    },
-    {
-      title: 'Agencias de viajes',
-      text: 'Pide destino, fechas y número de personas, envía opciones de paquetes y da seguimiento a cada cotización.',
-    },
     {
       title: 'Bienes raíces',
       text: 'Contesta por cada propiedad, filtra por zona y presupuesto y agenda visitas.',
     },
+    {
+      title: 'Talleres mecánicos',
+      text: 'Cotiza servicios y refacciones, agenda la cita y avisa al cliente cuando su auto está listo.',
+    },
+    {
+      title: 'Barberías',
+      text: 'Agenda cortes en los horarios libres de cada barbero y manda recordatorios antes de la cita.',
+    },
   ],
-  more: 'Entre otros: estéticas, escuelas, talleres mecánicos o restaurantes. Si tu negocio atiende por WhatsApp, la idea se adapta.',
+  more: 'Entre otros: estéticas, escuelas o restaurantes. Si tu negocio atiende por WhatsApp, la idea se adapta.',
 }
 
 export const AI_FOR_BUSINESS = {
