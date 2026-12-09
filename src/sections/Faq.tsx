@@ -5,7 +5,7 @@ import { Section } from '@/components/Section'
 /** Native <details>: keyboard and screen-reader friendly, no JavaScript. */
 export function Faq() {
   return (
-    <Section id="preguntas" label="11 · Preguntas frecuentes" title="Lo que más nos preguntan" intro="Sobre la reparación de celulares a domicilio.">
+    <Section id="preguntas" tone="alt" label="05 · Preguntas frecuentes" title="Lo que más nos preguntan" intro="Sobre la reparación de celulares a domicilio.">
       <div className="grid max-w-3xl gap-3">
         {FAQ.map(({ q, a }) => (
           <details key={q} className="group card open:border-accent/40">

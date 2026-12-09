@@ -50,7 +50,7 @@ const AREA_SERVED = ['Monterrey', 'Guadalupe', 'San Nicolás de los Garza', 'San
 
 export const OG_IMAGE = '/og-systel.png'
 
-export type PageId = 'home' | 'projects' | 'privacy'
+export type PageId = 'home' | 'repair' | 'projects' | 'privacy'
 
 export const PAGES: Record<PageId, { path: string; title: string; description: string }> = {
   home: {
@@ -58,6 +58,12 @@ export const PAGES: Record<PageId, { path: string; title: string; description: s
     title: `${BRAND} · ${TAGLINE}`,
     description:
       'Estudio de desarrollo y diseño en Monterrey: sitios, sistemas y apps a la medida, bots de WhatsApp con IA y videos con IA. También reparamos celulares a domicilio.',
+  },
+  repair: {
+    path: '/reparacion',
+    title: `${REPAIR_TAGLINE} · ${BRAND}`,
+    description:
+      'Reparamos tu celular en tu casa u oficina, frente a ti, y pagas al final. Monterrey, Guadalupe, San Nicolás y San Pedro. Cotiza por WhatsApp.',
   },
   projects: {
     path: '/proyectos',

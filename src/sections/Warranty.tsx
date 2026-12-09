@@ -4,7 +4,7 @@ import { Section } from '@/components/Section'
 
 export function Warranty() {
   return (
-    <Section id="garantia" label="09 · Garantía" title="Tu reparación tiene garantía digital">
+    <Section id="garantia" label="04 · Garantía" title="Tu reparación tiene garantía digital">
       <div className="grid gap-5 md:grid-cols-[1.2fr_1fr]">
         <div className="card relative overflow-hidden p-6 sm:p-8">
           <div

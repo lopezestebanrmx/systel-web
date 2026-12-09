@@ -14,7 +14,7 @@ export function HowItWorks() {
   return (
     <Section
       id="como-funciona"
-      label="07 · Reparación a domicilio"
+      label="02 · Reparación a domicilio"
       title="Cómo funciona"
       intro="Sin tienda física: el técnico va a tu casa u oficina, repara frente a ti y pagas al final."
     >

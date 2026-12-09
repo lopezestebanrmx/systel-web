@@ -39,17 +39,14 @@ function siteMeta(): Plugin {
   return {
     name: 'systel-site-meta',
     transformIndexHtml(html, ctx) {
-      const page: PageId = ctx.path.startsWith('/aviso-de-privacidad')
-        ? 'privacy'
-        : ctx.path.startsWith('/proyectos')
-          ? 'projects'
-          : 'home'
+      const entry = Object.entries(PAGES).find(([, { path }]) => path !== '/' && ctx.path.startsWith(path))
+      const page = (entry?.[0] ?? 'home') as PageId
       return html.replace('<!--head-->', headFor(page))
     },
     configureServer(server) {
       // The production URL has no trailing slash (vercel.json cleanUrls).
       server.middlewares.use((req, _res, next) => {
-        if (req.url === '/aviso-de-privacidad' || req.url === '/proyectos') req.url = `${req.url}/`
+        if (Object.values(PAGES).some(({ path }) => path !== '/' && req.url === path)) req.url = `${req.url}/`
         next()
       })
     },
@@ -85,6 +82,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             home: fileURLToPath(new URL('./index.html', import.meta.url)),
             privacy: fileURLToPath(new URL('./aviso-de-privacidad/index.html', import.meta.url)),
             projects: fileURLToPath(new URL('./proyectos/index.html', import.meta.url)),
+            repair: fileURLToPath(new URL('./reparacion/index.html', import.meta.url)),
           },
         },
       },

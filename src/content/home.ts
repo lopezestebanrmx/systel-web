@@ -1,4 +1,4 @@
-// Every customer-facing sentence of the repair block (the home page's "Servicio extra").
+// Every customer-facing sentence of the repair page (/reparacion, the "Servicio extra").
 // The studio part lives in src/content/studio.ts. Rules from the owner:
 // - never say the technician takes the device or mention any fee for returning it;
 // - no invented numbers, years, testimonials, reviews or client logos;
@@ -8,6 +8,12 @@
 import { HOURS_LABEL } from '@/site'
 
 export const REVIEW_FEE = '$300'
+
+export const REPAIR_HERO = {
+  title: 'Reparamos tu celular frente a ti, en tu casa u oficina.',
+  lead: `El técnico va a donde estés, te dice qué tiene tu equipo y lo repara frente a ti. Pagas al final. La revisión de tu celular cuesta ${REVIEW_FEE}, incluye el traslado y se abona a la reparación.`,
+  facts: [HOURS_LABEL, 'Garantía de 90 días', 'Pagas al final'],
+}
 
 export const REPAIR_SERVICE = {
   label: 'Reparación',

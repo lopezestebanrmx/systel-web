@@ -1,16 +1,10 @@
 import type { ReactNode } from 'react'
 import { Check, Cpu, Smartphone, type LucideIcon } from 'lucide-react'
 import { HARDWARE_SERVICE, REPAIR_SERVICE } from '@/content/home'
-import { REPAIR_TAGLINE } from '@/site'
 import { Section } from '@/components/Section'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PhotoFigure } from '@/components/PhotoFigure'
 import { PHOTOS, type Photo } from '@/content/photos'
-import { HowItWorks } from './HowItWorks'
-import { Zones } from './Zones'
-import { Warranty } from './Warranty'
-import { Faq } from './Faq'
-import { FinalCta } from './FinalCta'
 
 type Service = { label: string; title: string; text: string; points: string[] }
 
@@ -45,39 +39,25 @@ function ServiceFeature({ service, Icon, photo, children }: { service: Service; 
   )
 }
 
-/**
- * "Servicio extra": the repair line, kept as it was before the studio redesign (texts, rules, anchors).
- * Only Systel's WhatsApp (FixFlow's repair bot) here: never a sales button.
- */
-export function RepairExtra() {
+/** 01 on /reparacion: the repair card and the hardware card. Only Systel's WhatsApp here, never the sales line. */
+export function RepairServices() {
   return (
-    <>
-      <div aria-hidden="true" className="h-1 bg-linear-to-r from-cian to-cobalto" />
-      <Section
-        id="reparacion"
-        tone="alt"
-        label="06 · Servicio extra"
-        title="También reparamos tu celular"
-        intro={`${REPAIR_TAGLINE}: el técnico va a tu casa u oficina, repara frente a ti y pagas al final.`}
-      >
+    <Section id="reparacion" tone="alt" label="01 · Servicios" title="Reparación de celulares y hardware">
+      <div className="grid gap-5">
         <ServiceFeature service={REPAIR_SERVICE} Icon={Smartphone} photo={PHOTOS.rotaNueva}>
           <WhatsAppButton topic="reparacion" className="w-full sm:w-auto">
             Cotiza tu reparación
           </WhatsAppButton>
         </ServiceFeature>
-      </Section>
-      <HowItWorks />
-      <Zones />
-      <Warranty />
-      <Section id="hardware" tone="alt" label="10 · Hardware" title="Computadoras y piezas">
-        <ServiceFeature service={HARDWARE_SERVICE} Icon={Cpu} photo={PHOTOS.microscopio}>
-          <WhatsAppButton topic="hardware" variant="secondary" className="w-full sm:w-auto">
-            Cotiza por WhatsApp
-          </WhatsAppButton>
-        </ServiceFeature>
-      </Section>
-      <Faq />
-      <FinalCta />
-    </>
+        {/* Old anchor of the hardware section. */}
+        <div id="hardware" className="scroll-mt-18">
+          <ServiceFeature service={HARDWARE_SERVICE} Icon={Cpu} photo={PHOTOS.microscopio}>
+            <WhatsAppButton topic="hardware" variant="secondary" className="w-full sm:w-auto">
+              Cotiza por WhatsApp
+            </WhatsAppButton>
+          </ServiceFeature>
+        </div>
+      </div>
+    </Section>
   )
 }

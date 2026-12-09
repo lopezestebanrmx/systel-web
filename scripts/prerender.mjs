@@ -1,6 +1,6 @@
 // After `vite build` (client) and `vite build --ssr src/prerender.tsx --outDir .ssr`:
 // renders each page into its HTML, drops the client JavaScript (the site has no
-// interactivity) and writes /proyectos and /aviso-de-privacidad as flat files for cleanUrls.
+// interactivity) and writes the inner pages (/reparacion, /proyectos, /aviso-de-privacidad) as flat files for cleanUrls.
 import { readFile, rm, writeFile, readdir } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
@@ -15,6 +15,7 @@ const pages = [
   { id: 'home', from: 'index.html', to: 'index.html' },
   { id: 'privacy', from: 'aviso-de-privacidad/index.html', to: 'aviso-de-privacidad.html' },
   { id: 'projects', from: 'proyectos/index.html', to: 'proyectos.html' },
+  { id: 'repair', from: 'reparacion/index.html', to: 'reparacion.html' },
 ]
 
 for (const page of pages) {
@@ -29,7 +30,7 @@ for (const page of pages) {
   await writeFile(path.join(dist, page.to), html)
 }
 
-for (const dir of ['aviso-de-privacidad', 'proyectos']) await rm(path.join(dist, dir), { recursive: true })
+for (const dir of ['aviso-de-privacidad', 'proyectos', 'reparacion']) await rm(path.join(dist, dir), { recursive: true })
 for (const name of await readdir(path.join(dist, 'assets'))) {
   if (name.endsWith('.js')) await rm(path.join(dist, 'assets', name))
 }

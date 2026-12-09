@@ -8,10 +8,10 @@ import { AiForBusiness } from '@/sections/AiForBusiness'
 import { AiVideos } from '@/sections/AiVideos'
 import { Process } from '@/sections/Process'
 import { ProjectCta } from '@/sections/ProjectCta'
-import { RepairExtra } from '@/sections/RepairExtra'
+import { RepairTeaser } from '@/sections/RepairTeaser'
 import { OtherProjects } from '@/sections/OtherProjects'
 
-/** The studio first (sales line); the repair line closes the page as an extra service (Systel's number). */
+/** The studio (sales line), then a card that leads to the repair page (/reparacion), then other projects. */
 export function HomePage() {
   return (
     <>
@@ -27,7 +27,7 @@ export function HomePage() {
         <AiVideos />
         <Process />
         <ProjectCta />
-        <RepairExtra />
+        <RepairTeaser />
         <OtherProjects />
       </main>
       <Footer />
