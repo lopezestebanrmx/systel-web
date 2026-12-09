@@ -3,7 +3,7 @@
 // free of imports.
 
 /** Public origin, no trailing slash. Change it here when the own domain arrives. */
-export const SITE_URL = 'https://systel-web.vercel.app'
+export const SITE_URL = 'https://systelmty.com'
 
 export const BRAND = 'Systel'
 /** Name in the schema and the legal text. Never "Systel MX". */
