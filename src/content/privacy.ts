@@ -3,7 +3,7 @@
 // 2026-12-08) but no address: the full notice is shared on WhatsApp before a visit.
 import { CONTACT_EMAIL, LEGAL_NAME, OWNER_LEGAL_NAME } from '@/site'
 
-export const PRIVACY_UPDATED = '8 de diciembre de 2026'
+export const PRIVACY_UPDATED = '9 de diciembre de 2026'
 
 export const PRIVACY_SECTIONS = [
   {
@@ -19,9 +19,9 @@ export const PRIVACY_SECTIONS = [
     ],
   },
   {
-    title: 'El contacto es por WhatsApp',
+    title: 'El contacto es por WhatsApp o Messenger',
     paragraphs: [
-      'Los botones del sitio abren WhatsApp con un mensaje listo para enviar. Tú decides si lo mandas.',
+      'Los botones del sitio abren WhatsApp con un mensaje listo para enviar, o Messenger (operado por Meta). Tú decides si nos escribes.',
       'Si contratas un servicio, antes de la visita te compartimos por WhatsApp nuestro aviso de privacidad completo.',
     ],
   },
