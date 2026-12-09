@@ -2,14 +2,15 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
 import { Hero } from '@/sections/Hero'
-import { Services } from '@/sections/Services'
-import { HowItWorks } from '@/sections/HowItWorks'
-import { Zones } from '@/sections/Zones'
-import { Warranty } from '@/sections/Warranty'
-import { Software } from '@/sections/Software'
-import { Faq } from '@/sections/Faq'
-import { FinalCta } from '@/sections/FinalCta'
+import { StudioServices } from '@/sections/StudioServices'
+import { Products } from '@/sections/Products'
+import { AiForBusiness } from '@/sections/AiForBusiness'
+import { AiVideos } from '@/sections/AiVideos'
+import { Process } from '@/sections/Process'
+import { ProjectCta } from '@/sections/ProjectCta'
+import { RepairExtra } from '@/sections/RepairExtra'
 
+/** The studio first (sales line); the repair line closes the page as an extra service (Systel's number). */
 export function HomePage() {
   return (
     <>
@@ -19,13 +20,13 @@ export function HomePage() {
       <Header />
       <main id="contenido">
         <Hero />
-        <Services />
-        <HowItWorks />
-        <Zones />
-        <Warranty />
-        <Software />
-        <Faq />
-        <FinalCta />
+        <StudioServices />
+        <Products />
+        <AiForBusiness />
+        <AiVideos />
+        <Process />
+        <ProjectCta />
+        <RepairExtra />
       </main>
       <Footer />
       <FloatingWhatsApp />

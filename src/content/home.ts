@@ -1,4 +1,5 @@
-// Every customer-facing sentence of the home page. Rules from the owner:
+// Every customer-facing sentence of the repair block (the home page's "Servicio extra").
+// The studio part lives in src/content/studio.ts. Rules from the owner:
 // - never say the technician takes the device or mention any fee for returning it;
 // - no invented numbers, years, testimonials, reviews or client logos;
 // - the $300 review (trip included, credited to the repair) is for phones only;
@@ -8,14 +9,8 @@ import { HOURS_LABEL } from '@/site'
 
 export const REVIEW_FEE = '$300'
 
-export const HERO = {
-  title: 'Reparamos tu celular frente a ti, en tu casa u oficina.',
-  lead: `El técnico va a donde estés, te dice qué tiene tu equipo y lo repara frente a ti. Pagas al final. La revisión de tu celular cuesta ${REVIEW_FEE}, incluye el traslado y se abona a la reparación.`,
-  facts: [HOURS_LABEL, 'Garantía de 90 días', 'Pagas al final'],
-}
-
 export const REPAIR_SERVICE = {
-  label: 'Línea principal',
+  label: 'Reparación',
   title: 'Reparación de celulares a domicilio',
   text: 'Vamos a tu casa u oficina y reparamos frente a ti: sin tienda, sin filas y sin perder de vista tu equipo.',
   points: [
@@ -31,13 +26,6 @@ export const HARDWARE_SERVICE = {
   title: 'Computadoras a la medida y piezas',
   text: 'Armamos tu computadora de escritorio según lo que necesitas hacer con ella, y te conseguimos la pieza cuando toca un cambio.',
   points: ['Armado de computadoras de escritorio a la medida', 'Venta de piezas para cambios y mejoras'],
-}
-
-export const SOFTWARE_SERVICE = {
-  label: 'Software e IA',
-  title: 'Sistemas a la medida y chatbots con IA',
-  text: 'Desarrollamos sistemas para negocios: chatbots de WhatsApp con inteligencia artificial y automatización del trabajo de todos los días.',
-  points: ['Chatbots de WhatsApp con IA', 'Inventario y punto de venta', 'Avisos y recordatorios automáticos'],
 }
 
 export const STEPS = [
@@ -64,27 +52,6 @@ export const WARRANTY = {
   covers: 'La reparación y las piezas que instalamos.',
   delivery: 'Al terminar te la enviamos en formato digital por WhatsApp, así no se pierde y la tienes siempre a la mano.',
   excludes: ['Golpes', 'Humedad', 'Equipos abiertos por otra persona', 'Fallas de software'],
-}
-
-export const SOFTWARE = {
-  intro:
-    'Hacemos sistemas a la medida, chatbots de WhatsApp con IA y automatización para talleres, comercios y pymes de Monterrey.',
-  examples: [
-    {
-      title: 'Bot de WhatsApp que cotiza y agenda',
-      text: 'Contesta a tus clientes las 24 horas, les da precios de tu catálogo y agenda citas dentro de tu horario.',
-    },
-    {
-      title: 'Inventario y punto de venta',
-      text: 'Controla piezas, ventas y corte de caja desde el celular o la computadora.',
-    },
-    {
-      title: 'Avisos y recordatorios automáticos',
-      text: 'Tus clientes reciben por WhatsApp el estado de su pedido, sus citas y lo que tienen pendiente, sin que nadie lo escriba a mano.',
-    },
-  ],
-  fixflow:
-    'Creamos FixFlow, el sistema con el que atendemos a nuestros propios clientes: cotiza por WhatsApp, agenda visitas y da seguimiento a cada reparación.',
 }
 
 export const FAQ = [

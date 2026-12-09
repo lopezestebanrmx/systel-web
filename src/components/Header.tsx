@@ -1,12 +1,12 @@
 import { WhatsAppButton } from './WhatsAppButton'
 
+// Root-relative so they also work from /proyectos and /aviso-de-privacidad.
 const NAV = [
-  ['/#servicios', 'Servicios'],
-  ['/#como-funciona', 'Cómo funciona'],
-  ['/#zonas', 'Zonas'],
-  ['/#garantia', 'Garantía'],
-  ['/#software', 'Software e IA'],
-  ['/#preguntas', 'Preguntas'],
+  ['/#servicios', 'Qué hacemos'],
+  ['/#productos', 'Productos'],
+  ['/#ia', 'IA'],
+  ['/#videos', 'Videos'],
+  ['/#reparacion', 'Reparación'],
 ] as const
 
 /** Sticky top bar. Section links show from lg up; on phones the page is one scroll and the CTA stays visible. */
@@ -29,8 +29,9 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <WhatsAppButton topic="reparacion" size="sm">
-          Cotiza<span className="hidden sm:inline"> por WhatsApp</span>
+        {/* The studio's sales line; repairs have their own buttons in the "Servicio extra" block. */}
+        <WhatsAppButton topic="ventas" size="sm">
+          Hablemos<span className="hidden sm:inline"> por WhatsApp</span>
         </WhatsAppButton>
       </div>
     </header>

@@ -23,7 +23,7 @@ function headFor(page: PageId): string {
     `<meta property="og:image" content="${SITE_URL}${OG_IMAGE}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Systel: reparación de celulares a domicilio en Monterrey" />`,
+    `<meta property="og:image:alt" content="Systel: desarrollo, diseño e IA en Monterrey" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ]
   if (page === 'home') {
@@ -39,13 +39,17 @@ function siteMeta(): Plugin {
   return {
     name: 'systel-site-meta',
     transformIndexHtml(html, ctx) {
-      const page: PageId = ctx.path.startsWith('/aviso-de-privacidad') ? 'privacy' : 'home'
+      const page: PageId = ctx.path.startsWith('/aviso-de-privacidad')
+        ? 'privacy'
+        : ctx.path.startsWith('/proyectos')
+          ? 'projects'
+          : 'home'
       return html.replace('<!--head-->', headFor(page))
     },
     configureServer(server) {
       // The production URL has no trailing slash (vercel.json cleanUrls).
       server.middlewares.use((req, _res, next) => {
-        if (req.url === '/aviso-de-privacidad') req.url = '/aviso-de-privacidad/'
+        if (req.url === '/aviso-de-privacidad' || req.url === '/proyectos') req.url = `${req.url}/`
         next()
       })
     },
@@ -74,12 +78,13 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: isSsrBuild
     ? { emptyOutDir: true }
     : {
-        // One stylesheet for both pages, named after the site rather than a component.
+        // One stylesheet for every page, named after the site rather than a component.
         cssCodeSplit: false,
         rollupOptions: {
           input: {
             home: fileURLToPath(new URL('./index.html', import.meta.url)),
             privacy: fileURLToPath(new URL('./aviso-de-privacidad/index.html', import.meta.url)),
+            projects: fileURLToPath(new URL('./proyectos/index.html', import.meta.url)),
           },
         },
       },

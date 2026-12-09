@@ -1,38 +1,19 @@
-import { ArrowUpRight, BellRing, Bot, Boxes, Check } from 'lucide-react'
-import { SOFTWARE } from '@/content/home'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { FIXFLOW } from '@/content/studio'
+import { OTHER_PROJECTS } from '@/content/projects'
 import { CHAT_CASE } from '@/content/chatCase'
 import { AI_WORKSHOP_URL, FIXFLOW_URL } from '@/site'
 import { Section } from '@/components/Section'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ChatCase } from '@/components/ChatCase'
 
-const ICONS = [Bot, Boxes, BellRing]
-
-export function Software() {
+export function Products() {
   return (
-    <Section
-      id="software"
-      tone="alt"
-      label="05 · Software e IA"
-      title="Desarrollo de software e IA para tu negocio"
-      intro={SOFTWARE.intro}
-    >
-      <ul className="grid gap-4 md:grid-cols-3">
-        {SOFTWARE.examples.map((example, i) => {
-          const Icon = ICONS[i]
-          return (
-            <li key={example.title} className="card grid content-start gap-3 p-6">
-              <Icon className="size-7 text-accent" aria-hidden />
-              <h3 className="text-2xl font-semibold">{example.title}</h3>
-              <p className="text-muted">{example.text}</p>
-            </li>
-          )
-        })}
-      </ul>
-      <div className="card mt-4 grid gap-8 border-l-2 border-l-cian p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12">
+    <Section id="productos" label="02 · Productos propios" title="Software que hicimos y usamos" intro={FIXFLOW.intro}>
+      <div className="card grid gap-8 border-l-2 border-l-cian p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12">
         <div className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
           <p className="label-mono text-accent">Caso propio · FixFlow</p>
-          <p className="text-lg">{SOFTWARE.fixflow}</p>
+          <p className="text-lg">{FIXFLOW.text}</p>
           <div className="grid gap-3">
             <h3 className="text-2xl font-semibold">Así atiende nuestro asistente por WhatsApp</h3>
             <ul className="grid gap-3">
@@ -45,6 +26,7 @@ export function Software() {
             </ul>
           </div>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+            {/* The only link to FixFlow on the whole site. */}
             <a
               href={FIXFLOW_URL}
               target="_blank"
@@ -56,7 +38,7 @@ export function Software() {
               <span className="sr-only">(se abre en otra pestaña)</span>
             </a>
             {/* The sales line, never Systel's repair WhatsApp. */}
-            <WhatsAppButton topic="ventas" variant="secondary">Quiero información</WhatsAppButton>
+            <WhatsAppButton topic="ventas-fixflow" variant="secondary">Quiero información</WhatsAppButton>
             {/* Shows up once AI_WORKSHOP_URL (src/site.ts) points to the sign-up form. */}
             {AI_WORKSHOP_URL && (
               <a
@@ -73,6 +55,27 @@ export function Software() {
           </div>
         </div>
         <ChatCase />
+      </div>
+
+      <div className="card mt-5 grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="grid gap-4">
+          <h3 className="text-3xl font-semibold">Otros proyectos</h3>
+          <ul className="grid gap-3">
+            {OTHER_PROJECTS.map((project) => (
+              <li key={project.id} className="grid gap-0.5 border-l-2 border-l-cian pl-4">
+                <span className="font-semibold text-ink-strong">{project.name}</span>
+                <span className="text-muted">{project.short}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <a
+          href="/proyectos"
+          className="inline-flex min-h-12 items-center justify-center gap-2 border border-line bg-surface px-6 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          Ver otros proyectos
+          <ArrowRight className="size-5 shrink-0" aria-hidden />
+        </a>
       </div>
     </Section>
   )

@@ -1,0 +1,95 @@
+// Every customer-facing sentence of the studio part of the home page (owner, 2026-12-09).
+// Rules: say what we do and what the client gets, no adjectives; no invented numbers, years,
+// clients, testimonials, prices, delivery times, downloads or players. No AI video has been
+// published yet: offer the service, never say we already made one.
+
+export const STUDIO_HERO = {
+  title: 'Desarrollamos y diseñamos lo que tu negocio necesita.',
+  lead: 'Sitios, sistemas y apps a la medida, diseño de marca e interfaces, bots de WhatsApp con IA y videos con IA. Lo platicamos por WhatsApp y te mostramos avances mientras lo construimos.',
+  facts: ['Desarrollo', 'Diseño', 'IA', 'Videos con IA'],
+}
+
+export const STUDIO_SERVICES = [
+  {
+    title: 'Desarrollo',
+    text: 'Construimos el software que tu negocio usa todos los días, a la medida de cómo trabajas.',
+    points: ['Sitios web', 'Sistemas para tu negocio', 'Apps y juegos web'],
+  },
+  {
+    title: 'Diseño',
+    text: 'Le damos a tu marca una imagen clara y la llevamos a cada pantalla y publicación.',
+    points: ['Identidad de marca', 'Interfaces de apps y sitios', 'Piezas para redes sociales'],
+  },
+  {
+    title: 'IA y automatización',
+    text: 'Ponemos a la IA a hacer el trabajo repetitivo: contestar, avisar y producir contenido.',
+    points: ['Bots de WhatsApp', 'Flujos automáticos', 'Contenido con IA'],
+  },
+  {
+    title: 'Videos con IA',
+    text: 'Producimos videos con IA para tu marca, listos para publicar en tus redes.',
+    points: ['Anuncios cortos', 'Reels', 'Presentaciones de producto'],
+  },
+]
+
+/** FixFlow, our main product. The chat comes from src/content/chatCase.ts, word for word. */
+export const FIXFLOW = {
+  intro:
+    'Hacemos productos propios y los usamos nosotros primero. El principal es FixFlow, nuestro sistema para talleres de reparación.',
+  text: 'Creamos FixFlow, el sistema con el que atendemos a nuestros propios clientes: cotiza por WhatsApp, agenda visitas y da seguimiento a cada reparación.',
+}
+
+export const AI_FOR_BUSINESS = {
+  intro: 'Bots, automatización y contenido con IA para talleres, comercios y pymes de Monterrey.',
+  examples: [
+    {
+      title: 'Bot de WhatsApp que cotiza y agenda',
+      text: 'Contesta a tus clientes las 24 horas, les da precios de tu catálogo y agenda citas dentro de tu horario.',
+    },
+    {
+      title: 'Inventario y punto de venta',
+      text: 'Controla piezas, ventas y corte de caja desde el celular o la computadora.',
+    },
+    {
+      title: 'Avisos y recordatorios automáticos',
+      text: 'Tus clientes reciben por WhatsApp el estado de su pedido, sus citas y lo que tienen pendiente, sin que nadie lo escriba a mano.',
+    },
+    {
+      title: 'Contenido con IA',
+      text: 'Textos e imágenes para tus redes y tu sitio, hechos con IA a partir de lo que vendes.',
+    },
+  ],
+}
+
+export const AI_VIDEOS = {
+  intro: 'Producimos videos con IA para tu marca: anuncios cortos, reels y presentaciones de producto.',
+  kinds: [
+    { title: 'Anuncios cortos', text: 'Un mensaje directo para promocionar tu negocio, una oferta o un servicio.' },
+    { title: 'Reels', text: 'Videos verticales para Instagram, Facebook y TikTok.' },
+    { title: 'Presentaciones de producto', text: 'Muestra qué hace tu producto y por qué conviene.' },
+  ],
+  howTo: [
+    'Nos escribes por WhatsApp qué quieres comunicar y dónde lo vas a publicar.',
+    'Te proponemos la idea y el guion antes de producir.',
+    'Lo producimos y te lo enviamos listo para publicar.',
+  ],
+}
+
+export const PROCESS = [
+  {
+    title: 'Platicamos por WhatsApp',
+    text: 'Nos cuentas qué necesitas, para qué lo quieres y cómo trabajas hoy.',
+  },
+  {
+    title: 'Te enviamos una propuesta',
+    text: 'Qué vamos a hacer, cómo y en qué orden, para que decidas con todo claro.',
+  },
+  {
+    title: 'Desarrollamos con avances',
+    text: 'Te mostramos avances durante el proyecto para que lo pruebes y nos digas qué ajustar.',
+  },
+  {
+    title: 'Entrega y soporte',
+    text: 'Te entregamos el proyecto funcionando y te acompañamos después de la entrega.',
+  },
+]

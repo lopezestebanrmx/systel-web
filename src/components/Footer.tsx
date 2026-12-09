@@ -1,6 +1,6 @@
-import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, HOURS_LABEL, INSTAGRAM_URL, LEGAL_NAME, OWNER_LEGAL_NAME, TAGLINE, WHATSAPP_DISPLAY } from '@/site'
-import { waLink } from '@/lib/whatsapp'
-import { FacebookIcon, GoogleIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons'
+import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, HOURS_LABEL, INSTAGRAM_URL, LEGAL_NAME, MESSENGER_URL, OWNER_LEGAL_NAME, TAGLINE, WHATSAPP_DISPLAY } from '@/site'
+import { salesLink, waLink } from '@/lib/whatsapp'
+import { FacebookIcon, GoogleIcon, InstagramIcon, MessengerIcon, WhatsAppIcon } from './BrandIcons'
 import { Pending } from './Pending'
 
 export function Footer() {
@@ -10,17 +10,30 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="grid content-start gap-4">
           <img src="/brand/systel-firma-claro.svg" alt="Systel MTY" width={179} height={48} className="h-12 w-auto justify-self-start" />
-          <p className="max-w-sm text-muted">{TAGLINE}. Hardware y desarrollo de software con IA.</p>
+          <p className="max-w-sm text-muted">{TAGLINE}: sitios, sistemas y apps a la medida, diseño, bots con IA y videos con IA. También reparamos celulares a domicilio.</p>
         </div>
         <div className="grid content-start gap-2">
           <h2 className="label-mono text-muted">Contacto</h2>
           <ul className="grid">
             <li>
+              {/* Studio projects: the sales line. */}
+              <a href={salesLink()} target="_blank" rel="noopener" className={link}>
+                <WhatsAppIcon className="size-5 text-accent" />
+                WhatsApp · Proyectos
+              </a>
+            </li>
+            <li>
               <a href={waLink('reparacion')} target="_blank" rel="noopener" className={link}>
                 <WhatsAppIcon className="size-5 text-accent" />
-                <span>
-                  WhatsApp <span className="font-mono text-sm text-muted">{WHATSAPP_DISPLAY}</span>
+                <span className="grid py-1 leading-snug">
+                  WhatsApp · Reparaciones <span className="font-mono text-sm text-muted">{WHATSAPP_DISPLAY}</span>
                 </span>
+              </a>
+            </li>
+            <li>
+              <a href={MESSENGER_URL} target="_blank" rel="noopener" className={link}>
+                <MessengerIcon className="size-5 text-accent" />
+                Messenger
               </a>
             </li>
             <li>
@@ -53,7 +66,7 @@ export function Footer() {
         <div className="grid content-start gap-2">
           <h2 className="label-mono text-muted">Horario de visitas</h2>
           <p>{HOURS_LABEL}</p>
-          <p className="text-sm text-muted">El asistente de WhatsApp contesta las 24 horas.</p>
+          <p className="text-sm text-muted">Para reparaciones. El asistente de WhatsApp de reparaciones contesta las 24 horas.</p>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-line px-4 pt-6 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">

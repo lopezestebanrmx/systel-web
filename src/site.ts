@@ -13,7 +13,9 @@ export const LEGAL_NAME = 'Systel MTY'
  * verification form, which requires it on the site (owner, 2026-12-08).
  */
 export const OWNER_LEGAL_NAME = 'Esteban Rafael de Jesus Lopez Ojeda'
-export const TAGLINE = 'Reparación de celulares a domicilio en Monterrey'
+export const TAGLINE = 'Desarrollo, diseño e IA en Monterrey'
+/** The repair line's tagline, now an extra service at the end of the home page. */
+export const REPAIR_TAGLINE = 'Reparación de celulares a domicilio en Monterrey'
 
 export const WHATSAPP_NUMBER = '522298519108'
 export const WHATSAPP_DISPLAY = '+52 229 851 9108'
@@ -23,12 +25,16 @@ export const WHATSAPP_DISPLAY = '+52 229 851 9108'
  */
 export const SALES_WHATSAPP_NUMBER = '528126682431'
 export const FACEBOOK_URL = 'https://www.facebook.com/systelmty/'
+/** Plain m.me link to the same Facebook page (owner, 2026-12-09): no Meta widget or script, the CSP allows only 'self'. */
+export const MESSENGER_URL = 'https://m.me/systelmty'
 /** null until the account is ready; the footer shows it as pending. */
 export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/systelmty/'
 /** Google Business Profile (service-area business, no address shown). */
 export const GOOGLE_PROFILE_URL = 'https://share.google/wL2yYKRBTq6BQGRHX'
-/** FixFlow's public landing (our own software): the only link to it, the Software e IA button "Conoce FixFlow". */
+/** FixFlow's public landing (our own software): the only link to it, the Productos button "Conoce FixFlow". */
 export const FIXFLOW_URL = 'https://fixflow-two-amber.vercel.app'
+/** El Magic, our own browser game (v1.0): linked only from /proyectos. */
+export const ELMAGIC_URL = 'https://elmagicgame.com'
 /** The free AI workshop sign-up form; null until it exists, so its button stays hidden. */
 export const AI_WORKSHOP_URL: string | null = null
 export const CONTACT_EMAIL = 'systel.ventas@gmail.com'
@@ -44,27 +50,32 @@ const AREA_SERVED = ['Monterrey', 'Guadalupe', 'San Nicolás de los Garza', 'San
 
 export const OG_IMAGE = '/og-systel.png'
 
-export type PageId = 'home' | 'privacy'
+export type PageId = 'home' | 'projects' | 'privacy'
 
 export const PAGES: Record<PageId, { path: string; title: string; description: string }> = {
   home: {
     path: '/',
     title: `${BRAND} · ${TAGLINE}`,
     description:
-      'Reparamos tu celular en tu casa u oficina, frente a ti, y pagas al final. Monterrey, Guadalupe, San Nicolás y San Pedro. Cotiza por WhatsApp.',
+      'Estudio de desarrollo y diseño en Monterrey: sitios, sistemas y apps a la medida, bots de WhatsApp con IA y videos con IA. También reparamos celulares a domicilio.',
+  },
+  projects: {
+    path: '/proyectos',
+    title: `Proyectos · ${BRAND}`,
+    description: 'Productos que hicimos en Systel: FixFlow para talleres de reparación, el juego El Magic y la botonera en la nube Bottom Force.',
   },
   privacy: {
     path: '/aviso-de-privacidad',
     title: `Aviso de privacidad · ${LEGAL_NAME}`,
-    description: 'Este sitio no recopila datos personales. Así cuidamos tu información cuando nos escribes por WhatsApp.',
+    description: 'Este sitio no recopila datos personales. Así cuidamos tu información cuando nos escribes por WhatsApp o Messenger.',
   },
 }
 
-/** schema.org LocalBusiness as a service-area business: no address on purpose. */
+/** schema.org ProfessionalService (a LocalBusiness) as a service-area business: no address on purpose. */
 export function localBusinessJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/#negocio`,
     name: LEGAL_NAME,
     legalName: OWNER_LEGAL_NAME,

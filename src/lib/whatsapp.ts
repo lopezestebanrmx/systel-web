@@ -12,14 +12,23 @@ export function waLink(topic: WaTopic): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_MESSAGES[topic])}`
 }
 
-/** Software and AI prospects go to the sales line, never to the repair bot's number. */
-export const SALES_MESSAGE = 'Hola, vengo del sitio de Systel y me interesa el software/IA para mi negocio'
+/** Studio prospects (development, design, AI, videos) go to the sales line, never to the repair bot's number. */
+export const SALES_MESSAGES = {
+  ventas: 'Hola, vengo del sitio de Systel y quiero platicarles de un proyecto',
+  'ventas-ia': 'Hola, vengo del sitio de Systel y me interesa el software/IA para mi negocio',
+  'ventas-fixflow': 'Hola, vengo del sitio de Systel y quiero información de FixFlow',
+  'ventas-videos': 'Hola, vengo del sitio de Systel y me interesa un video con IA',
+} as const
 
-export function salesLink(): string {
-  return `https://wa.me/${SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(SALES_MESSAGE)}`
+export type SalesTopic = keyof typeof SALES_MESSAGES
+
+export function salesLink(topic: SalesTopic = 'ventas'): string {
+  return `https://wa.me/${SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(SALES_MESSAGES[topic])}`
 }
 
-/** A button's line: a repair topic on Systel's number, or 'ventas' on the sales number. */
-export type WaLine = WaTopic | 'ventas'
+/** A button's line: a repair topic on Systel's number, or a 'ventas…' topic on the sales number. */
+export type WaLine = WaTopic | SalesTopic
 
-export const waHref = (line: WaLine): string => (line === 'ventas' ? salesLink() : waLink(line))
+const isSales = (line: WaLine): line is SalesTopic => line in SALES_MESSAGES
+
+export const waHref = (line: WaLine): string => (isSales(line) ? salesLink(line) : waLink(line))

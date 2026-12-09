@@ -27,7 +27,7 @@ function ZoneList({ Icon, title, text, zones, bar }: { Icon: LucideIcon; title: 
 
 export function Zones() {
   return (
-    <Section id="zonas" tone="alt" label="03 · Cobertura" title="Zonas donde te visitamos">
+    <Section id="zonas" tone="alt" label="08 · Cobertura" title="Zonas donde te visitamos">
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <div className="grid content-start gap-3 md:col-span-2 lg:col-span-1">
           <PhotoFigure photo={PHOTOS.zonas} sizes="(min-width: 1152px) 355px, (min-width: 1024px) 31vw, calc(100vw - 32px)" />
