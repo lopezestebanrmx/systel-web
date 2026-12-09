@@ -41,9 +41,9 @@ const tree = h(
     { type: 'img', props: { src: firmaUri, width: 447, height: 120 } },
     h('div', { display: 'flex', flexGrow: 1 }, ''),
     h('div', { display: 'flex', flexDirection: 'column', fontSize: 100, fontWeight: 700, lineHeight: 1 }, [
-      h('div', { display: 'flex' }, 'Reparación de celulares'),
+      h('div', { display: 'flex' }, 'Desarrollo, diseño'),
       h('div', { display: 'flex', gap: 24 }, [
-        h('div', { display: 'flex' }, 'a domicilio'),
+        h('div', { display: 'flex' }, 'e IA'),
         h('div', { display: 'flex', color: '#22D3EE' }, '· Monterrey'),
       ]),
     ]),
