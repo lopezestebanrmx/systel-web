@@ -32,11 +32,40 @@ export const STUDIO_SERVICES = [
   },
 ]
 
-/** FixFlow, our main product. The chat comes from src/content/chatCase.ts, word for word. */
+/**
+ * FixFlow, the main product. Owner, 2026-12-09: describe the project and what it does, in third
+ * person; never "nuestro" or "con el que atendemos a nuestros clientes". The chat comes from
+ * src/content/chatCase.ts, word for word.
+ */
 export const FIXFLOW = {
   intro:
-    'Hacemos productos propios y los usamos nosotros primero. El principal es FixFlow, nuestro sistema para talleres de reparación.',
-  text: 'Creamos FixFlow, el sistema con el que atendemos a nuestros propios clientes: cotiza por WhatsApp, agenda visitas y da seguimiento a cada reparación.',
+    'Atiende a los clientes del taller por WhatsApp de principio a fin. La misma idea sirve para cualquier negocio que atiende, cotiza y agenda por chat.',
+  text: 'Su asistente de WhatsApp contesta a los clientes del taller, cotiza con los precios de su catálogo, agenda visitas y da seguimiento a cada reparación.',
+}
+
+/** The same idea (an assistant that answers, quotes and books on WhatsApp) in other businesses. */
+export const FIXFLOW_IDEAS = {
+  title: 'La misma idea, para otros negocios',
+  intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende a sus clientes por chat. Algunos ejemplos:',
+  items: [
+    {
+      title: 'Barberías',
+      text: 'Agenda cortes en los horarios libres de cada barbero y manda recordatorios antes de la cita.',
+    },
+    {
+      title: 'Consultorios médicos',
+      text: 'Agenda y confirma citas, recuerda la consulta y contesta dudas sobre horarios y costos.',
+    },
+    {
+      title: 'Agencias de viajes',
+      text: 'Pide destino, fechas y número de personas, envía opciones de paquetes y da seguimiento a cada cotización.',
+    },
+    {
+      title: 'Bienes raíces',
+      text: 'Contesta por cada propiedad, filtra por zona y presupuesto y agenda visitas.',
+    },
+  ],
+  more: 'Entre otros: estéticas, escuelas, talleres mecánicos o restaurantes. Si tu negocio atiende por WhatsApp, la idea se adapta.',
 }
 
 export const AI_FOR_BUSINESS = {

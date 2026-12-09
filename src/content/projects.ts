@@ -14,15 +14,15 @@ export type Project = {
 }
 
 export const PROJECTS_INTRO =
-  'Productos que diseñamos y desarrollamos en Systel. Algunos son nuestros y otros los hicimos para un cliente.'
+  'Productos que diseñamos y desarrollamos en Systel.'
 
 export const FIXFLOW_PROJECT: Project = {
   id: 'fixflow',
   name: 'FixFlow',
-  kind: 'Sistema para talleres de reparación',
+  kind: 'Software para talleres de reparación',
   status: 'En uso',
-  text: 'Bot de WhatsApp que cotiza y agenda, y seguimiento de cada reparación. Es el sistema con el que atendemos a nuestros propios clientes.',
-  points: ['Cotiza por WhatsApp con los precios de tu catálogo', 'Agenda visitas dentro de tu horario', 'Seguimiento de cada reparación'],
+  text: 'Software para talleres de reparación de celulares: un bot de WhatsApp que cotiza y agenda, y el seguimiento de cada reparación. La misma idea se adapta a barberías, consultorios, agencias de viajes o bienes raíces.',
+  points: ['Cotiza por WhatsApp con los precios del catálogo del taller', 'Agenda visitas dentro del horario del taller', 'Seguimiento de cada reparación'],
 }
 
 export const OTHER_PROJECTS: Project[] = [

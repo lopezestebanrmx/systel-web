@@ -58,7 +58,7 @@ export function ChatCase() {
         </ol>
       </div>
       <figcaption className="text-xs text-muted">
-        Conversación de prueba con el asistente real de Systel, el {CHAT_CASE.date}: las respuestas son las que dio, sin cambiar palabras. Ocultamos la dirección y recortamos algunos mensajes (marcados con […]).
+        Conversación de prueba real con un asistente hecho con FixFlow, el {CHAT_CASE.date}: las respuestas son las que dio, sin cambiar palabras. Ocultamos la dirección y recortamos algunos mensajes (marcados con […]).
       </figcaption>
     </figure>
   )

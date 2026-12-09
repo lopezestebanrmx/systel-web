@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
-import { FIXFLOW } from '@/content/studio'
+import { ArrowRight, ArrowUpRight, Check, House, Plane, Scissors, Stethoscope } from 'lucide-react'
+import { FIXFLOW, FIXFLOW_IDEAS } from '@/content/studio'
 import { OTHER_PROJECTS } from '@/content/projects'
 import { CHAT_CASE } from '@/content/chatCase'
 import { AI_WORKSHOP_URL, FIXFLOW_URL } from '@/site'
@@ -7,15 +7,17 @@ import { Section } from '@/components/Section'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ChatCase } from '@/components/ChatCase'
 
+const IDEA_ICONS = [Scissors, Stethoscope, Plane, House]
+
 export function Products() {
   return (
-    <Section id="productos" label="02 · Productos propios" title="Software que hicimos y usamos" intro={FIXFLOW.intro}>
+    <Section id="productos" label="02 · Productos" title="FixFlow: software para talleres de reparación" intro={FIXFLOW.intro}>
       <div className="card grid gap-8 border-l-2 border-l-cian p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-12">
         <div className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
-          <p className="label-mono text-accent">Caso propio · FixFlow</p>
+          <p className="label-mono text-accent">Proyecto · FixFlow</p>
           <p className="text-lg">{FIXFLOW.text}</p>
           <div className="grid gap-3">
-            <h3 className="text-2xl font-semibold">Así atiende nuestro asistente por WhatsApp</h3>
+            <h3 className="text-2xl font-semibold">Así atiende el asistente de FixFlow por WhatsApp</h3>
             <ul className="grid gap-3">
               {CHAT_CASE.highlights.map((point) => (
                 <li key={point} className="grid grid-cols-[1.25rem_1fr] gap-2.5">
@@ -57,7 +59,30 @@ export function Products() {
         <ChatCase />
       </div>
 
-      <div className="card mt-5 grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <div className="mt-14 grid gap-5">
+        <div className="grid max-w-3xl gap-2">
+          <h3 className="text-3xl font-semibold">{FIXFLOW_IDEAS.title}</h3>
+          <p className="text-muted">{FIXFLOW_IDEAS.intro}</p>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FIXFLOW_IDEAS.items.map((item, i) => {
+            const Icon = IDEA_ICONS[i]
+            return (
+              <li key={item.title} className="card grid content-start gap-3 p-6">
+                <Icon className="size-7 text-accent" aria-hidden />
+                <h4 className="font-display text-2xl leading-tight font-semibold text-ink-strong">{item.title}</h4>
+                <p className="text-muted">{item.text}</p>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-muted">{FIXFLOW_IDEAS.more}</p>
+          <WhatsAppButton topic="ventas-ia" className="shrink-0">Quiero algo así para mi negocio</WhatsAppButton>
+        </div>
+      </div>
+
+      <div className="card mt-14 grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="grid gap-4">
           <h3 className="text-3xl font-semibold">Otros proyectos</h3>
           <ul className="grid gap-3">

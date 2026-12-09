@@ -31,7 +31,7 @@ export const MESSENGER_URL = 'https://m.me/systelmty'
 export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/systelmty/'
 /** Google Business Profile (service-area business, no address shown). */
 export const GOOGLE_PROFILE_URL = 'https://share.google/wL2yYKRBTq6BQGRHX'
-/** FixFlow's public landing (our own software): the only link to it, the Productos button "Conoce FixFlow". */
+/** FixFlow's public landing (a Systel product): the only link to it, the Productos button "Conoce FixFlow". */
 export const FIXFLOW_URL = 'https://fixflow-two-amber.vercel.app'
 /** El Magic, our own browser game (v1.0): linked only from /proyectos. */
 export const ELMAGIC_URL = 'https://elmagicgame.com'

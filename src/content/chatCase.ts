@@ -12,8 +12,8 @@ export const CHAT_CASE = {
   date: '29 de octubre de 2026',
   /** What the assistant did in this chat, nothing more. */
   highlights: [
-    'Explicó cómo trabajamos: a domicilio, frente al cliente y pago al terminar.',
-    'Dio las tres calidades de pantalla con su precio, tomado de nuestro catálogo.',
+    'Explicó cómo trabaja el taller: a domicilio, frente al cliente y pago al terminar.',
+    'Dio las tres calidades de pantalla con su precio, tomado del catálogo del taller.',
     'Recomendó una según el uso que el cliente le da al celular.',
     'Ofreció horarios libres del mismo día y agendó la visita con la dirección.',
   ],
