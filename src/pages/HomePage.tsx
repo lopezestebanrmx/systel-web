@@ -9,6 +9,7 @@ import { AiVideos } from '@/sections/AiVideos'
 import { Process } from '@/sections/Process'
 import { ProjectCta } from '@/sections/ProjectCta'
 import { RepairExtra } from '@/sections/RepairExtra'
+import { OtherProjects } from '@/sections/OtherProjects'
 
 /** The studio first (sales line); the repair line closes the page as an extra service (Systel's number). */
 export function HomePage() {
@@ -27,6 +28,7 @@ export function HomePage() {
         <Process />
         <ProjectCta />
         <RepairExtra />
+        <OtherProjects />
       </main>
       <Footer />
       <FloatingWhatsApp />
