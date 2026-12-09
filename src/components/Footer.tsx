@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, HOURS_LABEL, INSTAGRAM_URL, LEGAL_NAME, MESSENGER_URL, OWNER_LEGAL_NAME, TAGLINE, WHATSAPP_DISPLAY } from '@/site'
+import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, HOURS_LABEL, INSTAGRAM_URL, LEGAL_NAME, MESSENGER_URL, TAGLINE, WHATSAPP_DISPLAY } from '@/site'
 import { salesLink, waLink } from '@/lib/whatsapp'
 import { FacebookIcon, GoogleIcon, InstagramIcon, MessengerIcon, WhatsAppIcon } from './BrandIcons'
 import { Pending } from './Pending'
@@ -71,7 +71,8 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-line px-4 pt-6 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
         <p>
-          © {new Date().getFullYear()} {LEGAL_NAME} · Razón social: {OWNER_LEGAL_NAME}
+          {/* The owner's legal name lives on /aviso-de-privacidad only (owner, 2026-12-09), not on every page. */}
+          © {new Date().getFullYear()} {LEGAL_NAME}
         </p>
         <p className="flex flex-wrap gap-x-6 gap-y-1">
           <a href="/aviso-de-privacidad" className="underline underline-offset-4 hover:text-ink">
