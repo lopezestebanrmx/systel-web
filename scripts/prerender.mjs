@@ -1,6 +1,6 @@
 // After `vite build` (client) and `vite build --ssr src/prerender.tsx --outDir .ssr`:
 // renders each page into its HTML, drops the client JavaScript (the site has no
-// interactivity) and writes the inner pages (/reparacion, /proyectos, /aviso-de-privacidad) as flat files for cleanUrls.
+// interactivity besides the optional chat, public/recepcion.js) and writes the inner pages (/reparacion, /proyectos, /aviso-de-privacidad) as flat files for cleanUrls.
 import { readFile, rm, writeFile, readdir } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
@@ -26,7 +26,10 @@ for (const page of pages) {
     .replace('<div id="root"></div>', `<div id="root">${render(page.id)}</div>`)
     .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
     .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
-  if (/<script(?![^>]*application\/ld\+json)/.test(html)) throw new Error(`${page.from}: a script tag is left`)
+  // Only JSON-LD and the chat script (public/recepcion.js, when CHAT_URL is set) may remain.
+  if (/<script(?![^>]*(application\/ld\+json|src="\/recepcion\.js"))/.test(html)) {
+    throw new Error(`${page.from}: a script tag is left`)
+  }
   await writeFile(path.join(dist, page.to), html)
 }
 

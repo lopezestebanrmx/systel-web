@@ -9,6 +9,8 @@ export function FloatingWhatsApp({ line = 'ventas' }: { line?: 'ventas' | 'repar
   return (
     <a
       href={waHref(line)}
+      // public/recepcion.js hides it on phones once the chat bubble is up (same corner).
+      data-floating-wa=""
       target="_blank"
       rel="noopener"
       aria-label={line === 'ventas' ? 'Cuéntanos tu proyecto por WhatsApp (abre WhatsApp)' : 'Cotiza tu reparación por WhatsApp (abre WhatsApp)'}
