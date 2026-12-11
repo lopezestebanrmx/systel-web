@@ -46,23 +46,15 @@ export const HARDWARE_SERVICE = {
   points: ['Armado de computadoras de escritorio a la medida', 'Venta de piezas para cambios y mejoras'],
 }
 
+/**
+ * "Cómo funciona" as icon steps: a short title and one short line each (owner, 2026-12-11, phase 2).
+ * The details they used to carry (hours, how the visit goes) are in the hero facts and the FAQ.
+ */
 export const STEPS = [
-  {
-    title: 'Nos escribes por WhatsApp',
-    text: 'Cuéntanos el modelo y qué le pasa. Nuestro asistente te contesta las 24 horas, te cotiza y te ayuda a agendar.',
-  },
-  {
-    title: 'Agendamos la visita',
-    text: `${HOURS_LABEL}. Agendamos desde el mismo día, con 1 hora de anticipación, en tu casa u oficina.`,
-  },
-  {
-    title: 'Reparamos frente a ti',
-    text: 'El técnico revisa tu equipo, te explica qué tiene y lo repara ahí mismo. La mayoría de las reparaciones se hacen en la misma visita, en 45 a 90 min.',
-  },
-  {
-    title: 'Pagas al final y recibes tu garantía',
-    text: 'Al terminar la visita pagas en efectivo o por transferencia. Tu garantía te llega por WhatsApp.',
-  },
+  { title: 'Nos escribes por WhatsApp', text: 'Nuestro asistente te cotiza las 24 horas.' },
+  { title: 'Agendamos la visita', text: 'Desde el mismo día, con 1 hora de anticipación.' },
+  { title: 'Reparamos frente a ti', text: 'La mayoría, en 45 a 90 min.' },
+  { title: 'Pagas al final', text: 'Efectivo o transferencia. La garantía te llega por WhatsApp.' },
 ]
 
 export const WARRANTY = {

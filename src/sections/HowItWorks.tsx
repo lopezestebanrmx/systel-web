@@ -1,8 +1,12 @@
+import { CalendarCheck, HandCoins, MessageCircle, Wrench } from 'lucide-react'
 import { STEPS } from '@/content/home'
 import { Section } from '@/components/Section'
+import { IconSteps } from '@/components/IconSteps'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PhotoFigure } from '@/components/PhotoFigure'
 import { PHOTOS } from '@/content/photos'
+
+const ICONS = [MessageCircle, CalendarCheck, Wrench, HandCoins]
 
 const VISIT_PHOTOS = [
   { photo: PHOTOS.puerta, caption: 'Llegamos a tu casa u oficina', position: 'object-[50%_60%]' },
@@ -18,32 +22,16 @@ export function HowItWorks() {
       title="Cómo funciona"
       intro="Sin tienda física: el técnico va a tu casa u oficina, repara frente a ti y pagas al final."
     >
-      <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-        {STEPS.map((step, i) => (
-          <li key={step.title} className="relative grid content-start gap-3 pt-6">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-line">
-              <div className="h-full w-12 bg-linear-to-r from-cian to-cobalto" />
-            </div>
-            <span className="font-mono text-sm font-medium text-accent" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="text-2xl font-semibold">
-              <span className="sr-only">Paso {i + 1}: </span>
-              {step.title}
-            </h3>
-            <p className="text-muted">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-12 grid gap-6 sm:grid-cols-3">
+      <IconSteps steps={STEPS.map((step, i) => ({ ...step, Icon: ICONS[i] }))} />
+      <div className="mt-10 grid grid-cols-3 gap-2 sm:mt-12 sm:gap-6">
         {VISIT_PHOTOS.map(({ photo, caption, position }) => (
           <PhotoFigure
             key={photo.name}
             photo={photo}
             caption={caption}
             position={position}
-            className="aspect-3/2 sm:aspect-4/5"
-            sizes="(min-width: 1152px) 352px, (min-width: 640px) 30vw, calc(100vw - 32px)"
+            className="aspect-4/5"
+            sizes="(min-width: 1152px) 352px, 30vw"
           />
         ))}
       </div>

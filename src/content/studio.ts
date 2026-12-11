@@ -164,21 +164,10 @@ export const FIXFLOW_IDEAS = {
   businesses: readonly { key: string; title: string; points: readonly string[]; line: SalesTopic }[]
 }
 
+/** "Cómo trabajamos" as icon steps: a short title and one short line each (owner, 2026-12-11, phase 2). */
 export const PROCESS = [
-  {
-    title: 'Platicamos por WhatsApp',
-    text: 'Nos cuentas qué necesitas, para qué lo quieres y cómo trabajas hoy.',
-  },
-  {
-    title: 'Te enviamos una propuesta',
-    text: 'Qué vamos a hacer, cómo y en qué orden, para que decidas con todo claro.',
-  },
-  {
-    title: 'Desarrollamos con avances',
-    text: 'Te mostramos avances durante el proyecto para que lo pruebes y nos digas qué ajustar.',
-  },
-  {
-    title: 'Entrega y soporte',
-    text: 'Te entregamos el proyecto funcionando y te acompañamos después de la entrega.',
-  },
+  { title: 'Platicamos por WhatsApp', text: 'Nos cuentas qué necesitas.' },
+  { title: 'Te enviamos una propuesta', text: 'Qué haremos, cómo y en qué orden.' },
+  { title: 'Desarrollamos con avances', text: 'Lo pruebas y nos dices qué ajustar.' },
+  { title: 'Entrega y soporte', text: 'Funcionando, y te acompañamos después.' },
 ]
