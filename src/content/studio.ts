@@ -93,8 +93,6 @@ export const STUDIO_SERVICES: StudioService[] = [
  * src/content/chatCase.ts, word for word.
  */
 export const FIXFLOW = {
-  intro:
-    'Atiende a los clientes del taller por WhatsApp de principio a fin. La misma idea sirve para cualquier negocio que atiende, cotiza y agenda por chat.',
   text: 'Su asistente de WhatsApp contesta a los clientes del taller, cotiza con los precios de su catálogo, agenda visitas y da seguimiento a cada reparación.',
 }
 
@@ -119,7 +117,6 @@ export const R5_VIDEO = {
  * opens the sales WhatsApp with a message that names the business.
  */
 export const FIXFLOW_IDEAS = {
-  title: 'La misma idea, para otros negocios',
   intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende por chat.',
   question: '¿Qué negocio tienes?',
   businesses: [
@@ -159,7 +156,6 @@ export const FIXFLOW_IDEAS = {
     },
   ],
 } as const satisfies {
-  title: string
   intro: string
   question: string
   businesses: readonly { key: string; title: string; points: readonly string[]; line: SalesTopic }[]
