@@ -51,5 +51,7 @@ export const OTHER_PROJECTS: Project[] = [
     text: 'El operador sube sus audios, los acomoda en botones grandes y los dispara al instante desde el celular o la PC. Es una app privada con inicio de sesión.',
     points: ['Audios en botones grandes', 'Funciona en celular y PC', 'Juegos en vivo (encuestas y retos) con pantalla de salida'],
     short: 'Botonera en la nube para shows en vivo: audios al instante desde el celular o la PC.',
+    // Modo Show of a generic board ("Efectos de show"): no client or show names on screen (2026-12-11).
+    image: { name: 'bottom-force', alt: 'Modo Show de Bottom Force: dos platos, volumen general y botones de efectos como aplausos y risas', width: 1024, height: 639 },
   },
 ]
