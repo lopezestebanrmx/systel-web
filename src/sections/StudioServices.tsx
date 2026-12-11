@@ -75,10 +75,13 @@ export function StudioServices() {
               </span>
               <h3 className="text-3xl font-semibold">{service.title}</h3>
               <p className="text-muted">{service.text}</p>
-              <Includes service={service} />
-              <WhatsAppButton topic={service.line} variant="secondary" size="sm" className="mt-auto w-full">
-                Cotiza por WhatsApp
-              </WhatsAppButton>
+              {/* Pinned to the card's bottom so the expanders line up across a row on desktop. */}
+              <div className="mt-auto grid gap-4">
+                <Includes service={service} />
+                <WhatsAppButton topic={service.line} variant="secondary" size="sm" className="w-full">
+                  Cotiza por WhatsApp
+                </WhatsAppButton>
+              </div>
             </li>
           )
         })}
