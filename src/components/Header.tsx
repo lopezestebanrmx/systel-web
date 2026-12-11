@@ -5,8 +5,7 @@ import { WhatsAppButton } from './WhatsAppButton'
 const STUDIO_NAV = [
   ['/#servicios', 'Qué hacemos'],
   ['/#productos', 'Productos'],
-  ['/#ia', 'IA'],
-  ['/#videos', 'Videos'],
+  ['/#proceso', 'Cómo trabajamos'],
   ['/reparacion', 'Reparación'],
 ] as const
 

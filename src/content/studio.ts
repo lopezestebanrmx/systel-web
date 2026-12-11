@@ -1,3 +1,5 @@
+import type { SalesTopic } from '@/lib/whatsapp'
+
 // Every customer-facing sentence of the studio part of the home page (owner, 2026-12-09).
 // Rules: say what we do and what the client gets, no adjectives; no invented numbers, years,
 // clients, testimonials, prices, delivery times, downloads or players. No AI video has been
@@ -22,26 +24,65 @@ export const STUDIO_QUICK_PICK = {
   ],
 } as const
 
-export const STUDIO_SERVICES = [
+/**
+ * The four service cards (owner, 2026-12-11, plan "anti-muros de texto" phase 2): they absorbed the old
+ * sections 03 "IA para tu negocio" and 04 "Videos con IA". What those sections said beyond the card now
+ * sits in the card's `more` (<details>, closed). `id` keeps the old anchors (/#ia, /#videos) working.
+ * Each card has its own WhatsApp topic.
+ */
+export type StudioService = {
+  title: string
+  text: string
+  points: string[]
+  line: SalesTopic
+  id?: string
+  more?: { summary: string; ordered?: boolean; items: string[] }
+}
+
+export const STUDIO_SERVICES: StudioService[] = [
   {
     title: 'Desarrollo de software',
     text: 'Construimos el software que tu negocio usa todos los días, a la medida de cómo trabajas.',
     points: ['Desarrollo web y landing pages', 'Software a la medida: reservas, CRM, punto de venta e inventario', 'Aplicaciones web y videojuegos para navegador'],
+    line: 'ventas-desarrollo',
   },
   {
     title: 'Diseño y branding',
     text: 'Le damos a tu marca una imagen clara y la llevamos a cada pantalla y publicación.',
     points: ['Identidad visual y branding', 'Diseño UI/UX de sitios y aplicaciones', 'Diseño gráfico para redes sociales'],
+    line: 'ventas-diseno',
   },
   {
+    id: 'ia',
     title: 'Automatización y chatbots',
     text: 'Ponemos a la IA a hacer el trabajo repetitivo: contestar, avisar y producir contenido.',
     points: ['Chatbots para WhatsApp', 'Automatización de procesos', 'Notificaciones automáticas a clientes'],
+    line: 'ventas-ia',
+    more: {
+      summary: 'Ver ejemplos',
+      items: [
+        'Un chatbot de WhatsApp que contesta las 24 horas, da precios de tu catálogo y agenda citas en tu horario.',
+        'Inventario y punto de venta: piezas, ventas y corte de caja desde el celular o la computadora.',
+        'Avisos automáticos por WhatsApp: estado del pedido, citas y pendientes, sin escribirlos a mano.',
+        'Textos e imágenes para tus redes y tu sitio, hechos con IA a partir de lo que vendes.',
+      ],
+    },
   },
   {
+    id: 'videos',
     title: 'Producción de contenido',
     text: 'Producimos videos con IA para tu marca, listos para publicar en tus redes.',
     points: ['Reels', 'Spots publicitarios', 'Videos de producto'],
+    line: 'ventas-videos',
+    more: {
+      summary: 'Cómo pedir tu video',
+      ordered: true,
+      items: [
+        'Nos escribes por WhatsApp qué quieres comunicar y dónde lo vas a publicar.',
+        'Te proponemos la idea y el guion antes de producir.',
+        'Lo producimos y te lo enviamos listo para publicar.',
+      ],
+    },
   },
 ]
 
@@ -56,11 +97,6 @@ export const FIXFLOW = {
   text: 'Su asistente de WhatsApp contesta a los clientes del taller, cotiza con los precios de su catálogo, agenda visitas y da seguimiento a cada reparación.',
 }
 
-/** The same idea (an assistant that answers, quotes and books on WhatsApp) in other businesses. */
-/**
- * The R5 story video (Products, between the FixFlow card and "otros negocios"). Files in public/video
- * (`npm run video`); the transcript matches the approved script and r5-asistente.vtt word for word.
- */
 /** The R5 video, first thing in the hero (owner, 2026-12-11). Transcript = the approved script, word for word. */
 export const R5_VIDEO = {
   label: 'Video: R5, el asistente de Systel, cuenta lo que hace un asistente en tu negocio',
@@ -76,71 +112,56 @@ export const R5_VIDEO = {
   ],
 }
 
+/**
+ * "La misma idea, para otros negocios" as a picker (owner, 2026-12-11, phase 2): one <details> per
+ * business, medical offices first and open (owner priority since 2026-12-09), barbershop last. Each one
+ * opens the sales WhatsApp with a message that names the business.
+ */
 export const FIXFLOW_IDEAS = {
   title: 'La misma idea, para otros negocios',
-  intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende a sus clientes por chat. Algunos ejemplos:',
-  /** First and largest (owner, 2026-12-09): medical offices get priority. */
-  featured: {
-    title: 'Consultorios médicos',
-    text: 'El asistente atiende a los pacientes por WhatsApp a cualquier hora, para que el consultorio no pierda citas por no contestar a tiempo.',
-    points: [
-      'Agenda y confirma citas en los horarios libres del consultorio',
-      'Manda recordatorios antes de la consulta',
-      'Contesta dudas sobre horarios y costos',
-    ],
-  },
-  /** In this order; the barbershop stays last (owner, 2026-12-09). */
-  items: [
+  intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende por chat.',
+  question: '¿Qué negocio tienes?',
+  businesses: [
     {
+      key: 'consultorio',
+      title: 'Consultorio médico',
+      points: [
+        'Agenda y confirma citas en los horarios libres del consultorio',
+        'Manda recordatorios antes de la consulta',
+        'Contesta dudas sobre horarios y costos',
+      ],
+      line: 'ventas-consultorio',
+    },
+    {
+      key: 'inmobiliaria',
       title: 'Bienes raíces',
-      text: 'Contesta por cada propiedad, filtra por zona y presupuesto y agenda visitas.',
+      points: ['Contesta por cada propiedad', 'Filtra por zona y presupuesto', 'Agenda visitas'],
+      line: 'ventas-inmobiliaria',
     },
     {
-      title: 'Talleres mecánicos',
-      text: 'Cotiza servicios y refacciones, agenda la cita y avisa al cliente cuando su auto está listo.',
+      key: 'taller',
+      title: 'Taller mecánico',
+      points: ['Cotiza servicios y refacciones', 'Agenda la cita', 'Avisa al cliente cuando su auto está listo'],
+      line: 'ventas-taller',
     },
     {
-      title: 'Barberías',
-      text: 'Agenda cortes en los horarios libres de cada barbero y manda recordatorios antes de la cita.',
+      key: 'barberia',
+      title: 'Barbería',
+      points: ['Agenda cortes en los horarios libres de cada barbero', 'Manda recordatorios antes de la cita'],
+      line: 'ventas-barberia',
+    },
+    {
+      key: 'otro',
+      title: 'Otro negocio',
+      points: ['Estéticas, escuelas, restaurantes…', 'Si tu negocio atiende por WhatsApp, la idea se adapta'],
+      line: 'ventas-chatbot',
     },
   ],
-  more: 'Entre otros: estéticas, escuelas o restaurantes. Si tu negocio atiende por WhatsApp, la idea se adapta.',
-}
-
-export const AI_FOR_BUSINESS = {
-  intro: 'Bots, automatización y contenido con IA para talleres, comercios y pymes de Monterrey.',
-  examples: [
-    {
-      title: 'Chatbot de WhatsApp que cotiza y agenda',
-      text: 'Contesta a tus clientes las 24 horas, les da precios de tu catálogo y agenda citas dentro de tu horario.',
-    },
-    {
-      title: 'Inventario y punto de venta',
-      text: 'Controla piezas, ventas y corte de caja desde el celular o la computadora.',
-    },
-    {
-      title: 'Avisos y recordatorios automáticos',
-      text: 'Tus clientes reciben por WhatsApp el estado de su pedido, sus citas y lo que tienen pendiente, sin que nadie lo escriba a mano.',
-    },
-    {
-      title: 'Contenido con IA',
-      text: 'Textos e imágenes para tus redes y tu sitio, hechos con IA a partir de lo que vendes.',
-    },
-  ],
-}
-
-export const AI_VIDEOS = {
-  intro: 'Producimos videos con IA para tu marca: spots publicitarios, reels y videos de producto.',
-  kinds: [
-    { title: 'Spots publicitarios', text: 'Un mensaje directo para promocionar tu negocio, una oferta o un servicio.' },
-    { title: 'Reels', text: 'Videos verticales para Instagram, Facebook y TikTok.' },
-    { title: 'Videos de producto', text: 'Muestra qué hace tu producto y por qué conviene.' },
-  ],
-  howTo: [
-    'Nos escribes por WhatsApp qué quieres comunicar y dónde lo vas a publicar.',
-    'Te proponemos la idea y el guion antes de producir.',
-    'Lo producimos y te lo enviamos listo para publicar.',
-  ],
+} as const satisfies {
+  title: string
+  intro: string
+  question: string
+  businesses: readonly { key: string; title: string; points: readonly string[]; line: SalesTopic }[]
 }
 
 export const PROCESS = [

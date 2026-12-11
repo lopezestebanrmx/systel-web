@@ -7,8 +7,8 @@ import { Pending } from './Pending'
 const EXPLORE = [
   ['/#servicios', 'Qué hacemos'],
   ['/#productos', 'Productos'],
-  ['/#ia', 'IA para tu negocio'],
-  ['/#videos', 'Videos con IA'],
+  ['/#ia', 'Automatización y chatbots'],
+  ['/#videos', 'Producción de contenido'],
   ['/proyectos', 'Otros proyectos'],
   ['/reparacion', 'Reparación de celulares'],
 ] as const

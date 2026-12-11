@@ -6,7 +6,7 @@ export function Process() {
     <Section
       id="proceso"
       tone="alt"
-      label="05 · Cómo trabajamos"
+      label="03 · Cómo trabajamos"
       title="Así trabajamos un proyecto"
       intro="De la primera plática a la entrega, sabes en qué va tu proyecto."
     >

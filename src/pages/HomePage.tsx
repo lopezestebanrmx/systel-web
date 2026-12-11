@@ -4,8 +4,6 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
 import { Hero } from '@/sections/Hero'
 import { StudioServices } from '@/sections/StudioServices'
 import { Products } from '@/sections/Products'
-import { AiForBusiness } from '@/sections/AiForBusiness'
-import { AiVideos } from '@/sections/AiVideos'
 import { Process } from '@/sections/Process'
 import { ProjectCta } from '@/sections/ProjectCta'
 import { RepairTeaser } from '@/sections/RepairTeaser'
@@ -23,8 +21,6 @@ export function HomePage() {
         <Hero />
         <StudioServices />
         <Products />
-        <AiForBusiness />
-        <AiVideos />
         <Process />
         <ProjectCta />
         <OtherProjects />

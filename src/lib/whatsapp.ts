@@ -22,14 +22,21 @@ export function waLink(topic: WaTopic): string {
  * Studio prospects (development, design, AI, videos) go to the sales line, never to the repair bot's number.
  * Each message names what the person wants, so counting them in WhatsApp shows which button sells
  * (the site has no analytics by design): "un proyecto", "una página web", "un sistema", "un chatbot",
- * "un video", "automatizar", "FixFlow".
+ * "un video", "un desarrollo", "diseño", "automatizar", "FixFlow" and,
+ * from the "¿Qué negocio tienes?" picker, "consultorio", "inmobiliaria", "taller mecánico", "barbería".
  */
 export const SALES_MESSAGES = {
   ventas: 'Hola, vengo del sitio de Systel y quiero cotizar un proyecto',
   'ventas-web': 'Hola, vengo del sitio de Systel y quiero cotizar una página web',
   'ventas-sistema': 'Hola, vengo del sitio de Systel y quiero cotizar un sistema para mi negocio',
   'ventas-chatbot': 'Hola, vengo del sitio de Systel y quiero cotizar un chatbot de WhatsApp',
+  'ventas-desarrollo': 'Hola, vengo del sitio de Systel y quiero cotizar un desarrollo (página web o sistema)',
+  'ventas-diseno': 'Hola, vengo del sitio de Systel y quiero cotizar diseño para mi marca',
   'ventas-ia': 'Hola, vengo del sitio de Systel y quiero automatizar mi negocio',
+  'ventas-consultorio': 'Hola, vengo del sitio de Systel y quiero un chatbot de WhatsApp para mi consultorio',
+  'ventas-inmobiliaria': 'Hola, vengo del sitio de Systel y quiero un chatbot de WhatsApp para mi inmobiliaria',
+  'ventas-taller': 'Hola, vengo del sitio de Systel y quiero un chatbot de WhatsApp para mi taller mecánico',
+  'ventas-barberia': 'Hola, vengo del sitio de Systel y quiero un chatbot de WhatsApp para mi barbería',
   'ventas-fixflow': 'Hola, vengo del sitio de Systel y quiero información de FixFlow',
   'ventas-videos': 'Hola, vengo del sitio de Systel y quiero cotizar un video para mis redes',
 } as const
