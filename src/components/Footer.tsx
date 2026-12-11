@@ -1,8 +1,23 @@
-import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, HOURS_LABEL, INSTAGRAM_URL, LEGAL_NAME, MESSENGER_URL, TAGLINE, WHATSAPP_DISPLAY } from '@/site'
-import { salesLink, waLink } from '@/lib/whatsapp'
+import { CONTACT_EMAIL, FACEBOOK_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, LEGAL_NAME, MESSENGER_URL, TAGLINE } from '@/site'
+import { salesLink } from '@/lib/whatsapp'
 import { FacebookIcon, GoogleIcon, InstagramIcon, MessengerIcon, WhatsAppIcon } from './BrandIcons'
 import { Pending } from './Pending'
 
+// Root-relative so they also work from the inner pages.
+const EXPLORE = [
+  ['/#servicios', 'Qué hacemos'],
+  ['/#productos', 'Productos'],
+  ['/#ia', 'IA para tu negocio'],
+  ['/#videos', 'Videos con IA'],
+  ['/proyectos', 'Otros proyectos'],
+  ['/reparacion', 'Reparación de celulares'],
+] as const
+
+/**
+ * Shared by every page and about the studio (owner, 2026-12-11): its contact is the sales line and the
+ * socials. The repair contact (Systel's WhatsApp number and visit hours) lives at the end of /reparacion,
+ * in FinalCta; the footer only links to that page.
+ */
 export function Footer() {
   const link = 'inline-flex min-h-11 items-center gap-3 hover:text-accent'
   return (
@@ -10,7 +25,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="grid content-start gap-4">
           <img src="/brand/systel-firma-claro.svg" alt="Systel MTY" width={179} height={48} className="h-12 w-auto justify-self-start" />
-          <p className="max-w-sm text-muted">{TAGLINE}: desarrollo web, software a la medida, branding y diseño UI/UX, chatbots con IA y producción de videos con IA. También reparamos celulares a domicilio.</p>
+          <p className="max-w-sm text-muted">{TAGLINE}: desarrollo web, software a la medida, branding y diseño UI/UX, chatbots con IA y producción de videos con IA.</p>
         </div>
         <div className="grid content-start gap-2">
           <h2 className="label-mono text-muted">Contacto</h2>
@@ -19,15 +34,7 @@ export function Footer() {
               {/* Studio projects: the sales line. */}
               <a href={salesLink()} target="_blank" rel="noopener" className={link}>
                 <WhatsAppIcon className="size-5 text-accent" />
-                WhatsApp · Proyectos
-              </a>
-            </li>
-            <li>
-              <a href={waLink('reparacion')} target="_blank" rel="noopener" className={link}>
-                <WhatsAppIcon className="size-5 text-accent" />
-                <span className="grid py-1 leading-snug">
-                  WhatsApp · Reparaciones <span className="font-mono text-sm text-muted">{WHATSAPP_DISPLAY}</span>
-                </span>
+                WhatsApp
               </a>
             </li>
             <li>
@@ -64,9 +71,16 @@ export function Footer() {
           </ul>
         </div>
         <div className="grid content-start gap-2">
-          <h2 className="label-mono text-muted">Horario de visitas</h2>
-          <p>{HOURS_LABEL}</p>
-          <p className="text-sm text-muted">Para reparaciones. El asistente de WhatsApp de reparaciones contesta las 24 horas.</p>
+          <h2 className="label-mono text-muted">Explora</h2>
+          <ul className="grid">
+            {EXPLORE.map(([href, label]) => (
+              <li key={href}>
+                <a href={href} className="inline-flex min-h-11 items-center hover:text-accent">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-2 border-t border-line px-4 pt-6 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
