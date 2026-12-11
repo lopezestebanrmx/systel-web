@@ -3,11 +3,24 @@
 // clients, testimonials, prices, delivery times, downloads or players. No AI video has been
 // published yet: offer the service, never say we already made one.
 
+// The hero speaks the visitor's language (owner, 2026-12-11: plan "anti-muros de texto"): short and
+// jargon-free. The professional terms live in STUDIO_SERVICES.
 export const STUDIO_HERO = {
   title: 'Desarrollamos y diseñamos lo que tu negocio necesita.',
-  lead: 'Desarrollo web, software a la medida y aplicaciones web, branding y diseño UI/UX, chatbots de WhatsApp con IA y producción de videos con IA. Lo platicamos por WhatsApp y te mostramos avances mientras lo construimos.',
-  facts: ['Desarrollo', 'Diseño', 'IA', 'Videos con IA'],
+  lead: 'Páginas web, sistemas, chatbots de WhatsApp y videos para tu negocio. Te mostramos avances mientras lo construimos.',
 }
+
+/** The hero's "¿Qué necesitas?": each option opens the sales WhatsApp with its own message. */
+export const STUDIO_QUICK_PICK = {
+  title: '¿Qué necesitas?',
+  options: [
+    { label: 'Página web', line: 'ventas-web' },
+    { label: 'Sistema para mi negocio', line: 'ventas-sistema' },
+    { label: 'Chatbot de WhatsApp', line: 'ventas-chatbot' },
+    { label: 'Video para redes', line: 'ventas-videos' },
+    { label: 'Otra cosa', line: 'ventas' },
+  ],
+} as const
 
 export const STUDIO_SERVICES = [
   {

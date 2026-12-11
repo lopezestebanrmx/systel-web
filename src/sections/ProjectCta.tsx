@@ -16,7 +16,7 @@ export function ProjectCta({ id = 'proyecto-cta' }: { id?: string }) {
         </h2>
         <p className="max-w-2xl text-lg text-muted">Cuéntanos qué necesitas y lo platicamos.</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <WhatsAppButton topic="ventas">Escríbenos por WhatsApp</WhatsAppButton>
+          <WhatsAppButton topic="ventas">Cotiza por WhatsApp</WhatsAppButton>
           <a
             href={MESSENGER_URL}
             target="_blank"

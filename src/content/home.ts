@@ -11,9 +11,21 @@ export const REVIEW_FEE = '$300'
 
 export const REPAIR_HERO = {
   title: 'Reparamos tu celular frente a ti, en tu casa u oficina.',
-  lead: `El técnico va a donde estés, te dice qué tiene tu equipo y lo repara frente a ti. Pagas al final. La revisión de tu celular cuesta ${REVIEW_FEE}, incluye el traslado y se abona a la reparación.`,
-  facts: [HOURS_LABEL, 'Garantía de 90 días', 'Pagas al final'],
+  // Short on purpose (owner, 2026-12-11: plan "anti-muros de texto").
+  lead: `El técnico va a donde estés y lo repara frente a ti. Pagas al final. Revisión: ${REVIEW_FEE} con traslado incluido, abonable a la reparación.`,
+  facts: ['La mayoría en 45–90 min', 'Garantía de 90 días', 'Pagas al final', HOURS_LABEL],
 }
+
+/** The hero's "¿Qué le pasó?": each fault opens Systel's repair WhatsApp with its own message (asks for the model). */
+export const REPAIR_QUICK_PICK = {
+  title: '¿Qué le pasó a tu celular?',
+  options: [
+    { label: 'Pantalla rota', line: 'reparacion-pantalla' },
+    { label: 'Batería', line: 'reparacion-bateria' },
+    { label: 'No carga', line: 'reparacion-carga' },
+    { label: 'Otra falla', line: 'reparacion' },
+  ],
+} as const
 
 export const REPAIR_SERVICE = {
   label: 'Reparación',

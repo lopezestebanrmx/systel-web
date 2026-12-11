@@ -56,8 +56,8 @@ export function R5Video() {
         </details>
         <div>
           {/* The sales line, never Systel's repair WhatsApp. */}
-          <WhatsAppButton topic="ventas-ia" variant="secondary" className="w-full sm:w-auto">
-            Quiero uno así en mi negocio
+          <WhatsAppButton topic="ventas-chatbot" variant="secondary" className="w-full sm:w-auto">
+            Cotiza por WhatsApp
           </WhatsAppButton>
         </div>
       </div>

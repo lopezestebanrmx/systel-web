@@ -38,7 +38,7 @@ export function StudioServices() {
         })}
       </ul>
       <div className="mt-10">
-        <WhatsAppButton topic="ventas">Cuéntanos tu proyecto</WhatsAppButton>
+        <WhatsAppButton topic="ventas">Cotiza por WhatsApp</WhatsAppButton>
       </div>
     </Section>
   )

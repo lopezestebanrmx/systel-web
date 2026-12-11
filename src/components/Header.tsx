@@ -57,7 +57,7 @@ export function Header({ variant = 'studio' }: { variant?: 'studio' | 'repair' }
           </WhatsAppButton>
         ) : (
           <WhatsAppButton topic="ventas" size="sm">
-            Hablemos<span className="hidden sm:inline"> por WhatsApp</span>
+            Cotiza<span className="hidden sm:inline"> por WhatsApp</span>
           </WhatsAppButton>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import { EyeOff } from 'lucide-react'
+import { ChevronDown, EyeOff } from 'lucide-react'
 import { CHAT_CASE, type ChatMessage } from '@/content/chatCase'
 
 /** WhatsApp's *bold* as <strong>; everything else is plain text with its line breaks. */
@@ -39,7 +39,11 @@ function Bubble({ message }: { message: ChatMessage }) {
   )
 }
 
-/** The real chat of CHAT_CASE in a phone-like frame. Static HTML, no JavaScript. */
+/**
+ * The real chat of CHAT_CASE in a phone-like frame. Static HTML, no JavaScript. Only the first
+ * CHAT_CASE.visible messages show; the rest sits in a native <details>, word for word, so the
+ * section stays short on phones.
+ */
 export function ChatCase() {
   return (
     <figure className="grid gap-3">
@@ -51,11 +55,24 @@ export function ChatCase() {
             <span className="text-xs text-muted">Asistente R5 · WhatsApp</span>
           </div>
         </div>
-        <ol className="honeycomb grid gap-2.5 bg-page-alt px-3 py-4" aria-label="Conversación">
-          {CHAT_CASE.messages.map((message, i) => (
-            <Bubble key={i} message={message} />
-          ))}
-        </ol>
+        <div className="honeycomb grid gap-2.5 bg-page-alt px-3 py-4">
+          <ol className="grid gap-2.5" aria-label="Conversación">
+            {CHAT_CASE.messages.slice(0, CHAT_CASE.visible).map((message, i) => (
+              <Bubble key={i} message={message} />
+            ))}
+          </ol>
+          <details className="group">
+            <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-accent group-open:hidden [&::-webkit-details-marker]:hidden">
+              Ver cómo agendó la visita
+              <ChevronDown className="size-4" aria-hidden />
+            </summary>
+            <ol className="grid gap-2.5" aria-label="Resto de la conversación">
+              {CHAT_CASE.messages.slice(CHAT_CASE.visible).map((message, i) => (
+                <Bubble key={i} message={message} />
+              ))}
+            </ol>
+          </details>
+        </div>
       </div>
       <figcaption className="text-xs text-muted">
         Conversación de prueba real con un asistente hecho con FixFlow, el {CHAT_CASE.date}: las respuestas son las que dio, sin cambiar palabras. Ocultamos la dirección y recortamos algunos mensajes (marcados con […]).

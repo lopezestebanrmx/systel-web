@@ -24,7 +24,7 @@ export function AiForBusiness() {
           })}
         </ul>
         <div className="mt-10">
-          <WhatsAppButton topic="ventas-ia">Quiero IA para mi negocio</WhatsAppButton>
+          <WhatsAppButton topic="ventas-ia">Cotiza por WhatsApp</WhatsAppButton>
         </div>
       </Section>
     </>

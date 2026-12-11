@@ -41,7 +41,7 @@ export function Products() {
               <span className="sr-only">(se abre en otra pestaña)</span>
             </a>
             {/* The sales line, never Systel's repair WhatsApp. */}
-            <WhatsAppButton topic="ventas-fixflow" variant="secondary">Quiero información</WhatsAppButton>
+            <WhatsAppButton topic="ventas-fixflow" variant="secondary">Cotiza por WhatsApp</WhatsAppButton>
             {/* Shows up once AI_WORKSHOP_URL (src/site.ts) points to the sign-up form. */}
             {AI_WORKSHOP_URL && (
               <a
@@ -100,7 +100,7 @@ export function Products() {
         </ul>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-muted">{FIXFLOW_IDEAS.more}</p>
-          <WhatsAppButton topic="ventas-ia" className="shrink-0">Quiero algo así para mi negocio</WhatsAppButton>
+          <WhatsAppButton topic="ventas-chatbot" className="shrink-0">Cotiza por WhatsApp</WhatsAppButton>
         </div>
       </div>
     </Section>

@@ -46,7 +46,7 @@ export function RepairServices() {
       <div className="grid gap-5">
         <ServiceFeature service={REPAIR_SERVICE} Icon={Smartphone} photo={PHOTOS.rotaNueva}>
           <WhatsAppButton topic="reparacion" className="w-full sm:w-auto">
-            Cotiza tu reparación
+            Cotiza por WhatsApp
           </WhatsAppButton>
         </ServiceFeature>
         {/* Old anchor of the hardware section. */}

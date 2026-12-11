@@ -1,6 +1,6 @@
-import { STUDIO_HERO } from '@/content/studio'
+import { STUDIO_HERO, STUDIO_QUICK_PICK } from '@/content/studio'
 import { BRAND, TAGLINE } from '@/site'
-import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { QuickPick } from '@/components/QuickPick'
 import { CodeScreen } from '@/components/CodeScreen'
 
 export function Hero() {
@@ -27,25 +27,16 @@ export function Hero() {
             {STUDIO_HERO.title}
           </h1>
           <p className="max-w-2xl text-lg text-muted sm:text-xl">{STUDIO_HERO.lead}</p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <WhatsAppButton topic="ventas">Cuéntanos tu proyecto</WhatsAppButton>
-            <a
-              href="#productos"
-              className="inline-flex min-h-12 items-center justify-center border border-line bg-surface px-6 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Ver productos
-            </a>
-          </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted" aria-label="Qué hacemos">
-            {STUDIO_HERO.facts.map((fact) => (
-              <li key={fact} className="flex items-center gap-2">
-                <span className="size-2 bg-cian" aria-hidden="true" />
-                {fact}
-              </li>
-            ))}
-          </ul>
+          {/* The hero's call to action: one tap opens the sales WhatsApp with what the visitor wants. */}
+          <QuickPick title={STUDIO_QUICK_PICK.title} options={[...STUDIO_QUICK_PICK.options]} />
+          <a href="#productos" className="inline-flex min-h-11 w-fit items-center font-semibold text-accent hover:text-accent-hover">
+            Ver productos ↓
+          </a>
         </div>
-        <CodeScreen />
+        {/* Decorative only: it says nothing to a visitor on a phone, so it shows from lg up. */}
+        <div className="hidden lg:block">
+          <CodeScreen />
+        </div>
       </div>
       <div aria-hidden="true" className="h-px bg-linear-to-r from-transparent via-cian/60 to-transparent" />
     </section>

@@ -48,7 +48,7 @@ export function HowItWorks() {
         ))}
       </div>
       <div className="mt-10">
-        <WhatsAppButton topic="reparacion">Agenda tu visita por WhatsApp</WhatsAppButton>
+        <WhatsAppButton topic="reparacion">Cotiza por WhatsApp</WhatsAppButton>
       </div>
     </Section>
   )

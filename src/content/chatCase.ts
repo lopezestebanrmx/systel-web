@@ -10,6 +10,8 @@ export type ChatMessage =
 
 export const CHAT_CASE = {
   date: '29 de octubre de 2026',
+  /** Messages shown before the "see the rest" fold (up to the quote); the rest opens on tap. */
+  visible: 3,
   /** What the assistant did in this chat, nothing more. */
   highlights: [
     'Explicó cómo trabaja el taller: a domicilio, frente al cliente y pago al terminar.',

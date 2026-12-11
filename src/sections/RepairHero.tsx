@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
-import { REPAIR_HERO } from '@/content/home'
+import { REPAIR_HERO, REPAIR_QUICK_PICK } from '@/content/home'
 import { BRAND } from '@/site'
-import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { QuickPick } from '@/components/QuickPick'
 import { PhotoFigure } from '@/components/PhotoFigure'
 import { PHOTOS } from '@/content/photos'
 
@@ -28,15 +28,11 @@ export function RepairHero() {
             {REPAIR_HERO.title}
           </h1>
           <p className="max-w-2xl text-lg text-muted sm:text-xl">{REPAIR_HERO.lead}</p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <WhatsAppButton topic="reparacion">Cotiza por WhatsApp</WhatsAppButton>
-            <a
-              href="#como-funciona"
-              className="inline-flex min-h-12 items-center justify-center border border-line bg-surface px-6 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Cómo funciona
-            </a>
-          </div>
+          {/* Only Systel's repair WhatsApp here, never the sales line. */}
+          <QuickPick title={REPAIR_QUICK_PICK.title} options={[...REPAIR_QUICK_PICK.options]} />
+          <a href="#como-funciona" className="inline-flex min-h-11 w-fit items-center font-semibold text-accent hover:text-accent-hover">
+            Cómo funciona ↓
+          </a>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted">
             {REPAIR_HERO.facts.map((fact) => (
               <li key={fact} className="flex items-center gap-2">

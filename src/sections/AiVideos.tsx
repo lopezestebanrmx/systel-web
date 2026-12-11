@@ -37,7 +37,7 @@ export function AiVideos() {
               </li>
             ))}
           </ol>
-          <WhatsAppButton topic="ventas-videos" className="mt-2">Quiero un video</WhatsAppButton>
+          <WhatsAppButton topic="ventas-videos" className="mt-2">Cotiza por WhatsApp</WhatsAppButton>
         </div>
       </div>
     </Section>

@@ -1,8 +1,14 @@
 import { SALES_WHATSAPP_NUMBER, WHATSAPP_NUMBER } from '@/site'
 
-/** Prefilled first message per section, so the chat (and FixFlow's inbox) shows where the customer came from. */
+/**
+ * Prefilled first message per section, so the chat (and FixFlow's inbox) shows where the customer came from.
+ * The fault-specific ones (QuickPick on /reparacion) end with "Mi celular es: " so the customer only adds the model.
+ */
 export const WA_MESSAGES = {
   reparacion: 'Hola Systel, quiero cotizar una reparación',
+  'reparacion-pantalla': 'Hola Systel, quiero cotizar el cambio de pantalla. Mi celular es: ',
+  'reparacion-bateria': 'Hola Systel, quiero cotizar el cambio de batería. Mi celular es: ',
+  'reparacion-carga': 'Hola Systel, mi celular no carga y quiero cotizar la reparación. Mi celular es: ',
   hardware: 'Hola Systel, quiero cotizar una computadora o una pieza',
 } as const
 
@@ -12,12 +18,20 @@ export function waLink(topic: WaTopic): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_MESSAGES[topic])}`
 }
 
-/** Studio prospects (development, design, AI, videos) go to the sales line, never to the repair bot's number. */
+/**
+ * Studio prospects (development, design, AI, videos) go to the sales line, never to the repair bot's number.
+ * Each message names what the person wants, so counting them in WhatsApp shows which button sells
+ * (the site has no analytics by design): "un proyecto", "una página web", "un sistema", "un chatbot",
+ * "un video", "automatizar", "FixFlow".
+ */
 export const SALES_MESSAGES = {
-  ventas: 'Hola, vengo del sitio de Systel y quiero platicarles de un proyecto',
-  'ventas-ia': 'Hola, vengo del sitio de Systel y me interesa el software/IA para mi negocio',
+  ventas: 'Hola, vengo del sitio de Systel y quiero cotizar un proyecto',
+  'ventas-web': 'Hola, vengo del sitio de Systel y quiero cotizar una página web',
+  'ventas-sistema': 'Hola, vengo del sitio de Systel y quiero cotizar un sistema para mi negocio',
+  'ventas-chatbot': 'Hola, vengo del sitio de Systel y quiero cotizar un chatbot de WhatsApp',
+  'ventas-ia': 'Hola, vengo del sitio de Systel y quiero automatizar mi negocio',
   'ventas-fixflow': 'Hola, vengo del sitio de Systel y quiero información de FixFlow',
-  'ventas-videos': 'Hola, vengo del sitio de Systel y me interesa un video con IA',
+  'ventas-videos': 'Hola, vengo del sitio de Systel y quiero cotizar un video para mis redes',
 } as const
 
 export type SalesTopic = keyof typeof SALES_MESSAGES
