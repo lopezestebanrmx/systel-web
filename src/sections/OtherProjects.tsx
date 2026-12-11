@@ -2,10 +2,10 @@ import { ArrowRight } from 'lucide-react'
 import { OTHER_PROJECTS } from '@/content/projects'
 import { Section } from '@/components/Section'
 
-/** Last section of the home (owner, 2026-12-09): after the repair block, before the footer. Links only to /proyectos. */
+/** Home section 06 (owner, 2026-12-11): after the project CTA, before the repair block. Links only to /proyectos. */
 export function OtherProjects() {
   return (
-    <Section id="otros-proyectos" label="07 · Otros proyectos" title="Otros proyectos">
+    <Section id="otros-proyectos" tone="alt" label="06 · Otros proyectos" title="Otros proyectos">
       <div className="card grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <ul className="grid gap-3">
           {OTHER_PROJECTS.map((project) => (

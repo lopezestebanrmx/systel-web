@@ -44,6 +44,32 @@ export const FIXFLOW = {
 }
 
 /** The same idea (an assistant that answers, quotes and books on WhatsApp) in other businesses. */
+/**
+ * The R5 story video (Products, between the FixFlow card and "otros negocios"). Files in public/video
+ * (`npm run video`); the transcript matches the approved script and r5-asistente.vtt word for word.
+ */
+export const R5_VIDEO = {
+  label: 'Video · Asistente R5',
+  title: 'Lo que hace un asistente integrado',
+  text: 'R5 cuenta en menos de 30 segundos lo que puede hacer un asistente en tu negocio.',
+  points: [
+    'Contesta al momento, de día o de noche',
+    'Explica tus servicios, precios y horarios',
+    'Agenda citas y guarda los datos de cada cliente',
+    'Te pasa la conversación cuando hace falta una persona',
+  ],
+  note: 'Animación con datos de ejemplo.',
+  transcript: [
+    'Hola, soy R5.',
+    '¿Tu negocio contesta a las dos de la mañana? Yo sí.',
+    'Respondo a tus clientes al momento, de día o de noche.',
+    'Explico tus servicios, precios y horarios, sin que tengas que repetirlo cien veces.',
+    'Agendo citas, y guardo los datos de cada cliente.',
+    'Y cuando hace falta una persona, te paso la conversación.',
+    'Soy el asistente de la web de Systel. ¿Quieres uno así en tu negocio? Escríbenos.',
+  ],
+}
+
 export const FIXFLOW_IDEAS = {
   title: 'La misma idea, para otros negocios',
   intro: 'Un asistente que contesta, cotiza y agenda por WhatsApp se adapta a cualquier negocio que atiende a sus clientes por chat. Algunos ejemplos:',

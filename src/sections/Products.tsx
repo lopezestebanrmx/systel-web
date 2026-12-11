@@ -5,6 +5,7 @@ import { AI_WORKSHOP_URL, FIXFLOW_URL } from '@/site'
 import { Section } from '@/components/Section'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ChatCase } from '@/components/ChatCase'
+import { R5Video } from '@/components/R5Video'
 
 /** Icons for FIXFLOW_IDEAS.items, in order. */
 const IDEA_ICONS = [House, Car, Scissors]
@@ -58,6 +59,8 @@ export function Products() {
         </div>
         <ChatCase />
       </div>
+
+      <R5Video />
 
       <div id="otros-negocios" className="mt-14 grid scroll-mt-18 gap-5">
         <div className="grid max-w-3xl gap-2">

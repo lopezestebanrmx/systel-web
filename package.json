@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "og": "node scripts/make-og.mjs",
     "garantia": "node tools/garantia/build.mjs",
-    "fotos": "node scripts/make-photos.mjs"
+    "fotos": "node scripts/make-photos.mjs",
+    "video": "node scripts/make-video.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",

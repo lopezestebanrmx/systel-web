@@ -11,7 +11,7 @@ import { ProjectCta } from '@/sections/ProjectCta'
 import { RepairTeaser } from '@/sections/RepairTeaser'
 import { OtherProjects } from '@/sections/OtherProjects'
 
-/** The studio (sales line), then a card that leads to the repair page (/reparacion), then other projects. */
+/** The studio (sales line), then other projects, then a link to the repair page (/reparacion). */
 export function HomePage() {
   return (
     <>
@@ -27,8 +27,8 @@ export function HomePage() {
         <AiVideos />
         <Process />
         <ProjectCta />
-        <RepairTeaser />
         <OtherProjects />
+        <RepairTeaser />
       </main>
       <Footer />
       <FloatingWhatsApp />
