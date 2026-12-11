@@ -21,7 +21,7 @@ export const FIXFLOW_PROJECT: Project = {
   name: 'FixFlow',
   kind: 'Software para talleres de reparación',
   status: 'En uso',
-  text: 'Software para talleres de reparación de celulares: un bot de WhatsApp que cotiza y agenda, y el seguimiento de cada reparación. La misma idea se adapta a consultorios médicos, bienes raíces, talleres mecánicos o barberías.',
+  text: 'Software para talleres de reparación de celulares: un chatbot de WhatsApp que cotiza y agenda, y el seguimiento de cada reparación. La misma idea se adapta a consultorios médicos, bienes raíces, talleres mecánicos o barberías.',
   points: ['Cotiza por WhatsApp con los precios del catálogo del taller', 'Agenda visitas dentro del horario del taller', 'Seguimiento de cada reparación'],
 }
 

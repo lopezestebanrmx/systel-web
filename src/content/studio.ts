@@ -5,30 +5,30 @@
 
 export const STUDIO_HERO = {
   title: 'Desarrollamos y diseñamos lo que tu negocio necesita.',
-  lead: 'Sitios, sistemas y apps a la medida, diseño de marca e interfaces, bots de WhatsApp con IA y videos con IA. Lo platicamos por WhatsApp y te mostramos avances mientras lo construimos.',
+  lead: 'Desarrollo web, software a la medida y aplicaciones web, branding y diseño UI/UX, chatbots de WhatsApp con IA y producción de videos con IA. Lo platicamos por WhatsApp y te mostramos avances mientras lo construimos.',
   facts: ['Desarrollo', 'Diseño', 'IA', 'Videos con IA'],
 }
 
 export const STUDIO_SERVICES = [
   {
-    title: 'Desarrollo',
+    title: 'Desarrollo de software',
     text: 'Construimos el software que tu negocio usa todos los días, a la medida de cómo trabajas.',
-    points: ['Sitios web', 'Sistemas para tu negocio', 'Apps y juegos web'],
+    points: ['Desarrollo web y landing pages', 'Software a la medida: reservas, CRM, punto de venta e inventario', 'Aplicaciones web y videojuegos para navegador'],
   },
   {
-    title: 'Diseño',
+    title: 'Diseño y branding',
     text: 'Le damos a tu marca una imagen clara y la llevamos a cada pantalla y publicación.',
-    points: ['Identidad de marca', 'Interfaces de apps y sitios', 'Piezas para redes sociales'],
+    points: ['Identidad visual y branding', 'Diseño UI/UX de sitios y aplicaciones', 'Diseño gráfico para redes sociales'],
   },
   {
-    title: 'IA y automatización',
+    title: 'Automatización y chatbots',
     text: 'Ponemos a la IA a hacer el trabajo repetitivo: contestar, avisar y producir contenido.',
-    points: ['Bots de WhatsApp', 'Flujos automáticos', 'Contenido con IA'],
+    points: ['Chatbots para WhatsApp', 'Automatización de procesos', 'Notificaciones automáticas a clientes'],
   },
   {
-    title: 'Videos con IA',
+    title: 'Producción de contenido',
     text: 'Producimos videos con IA para tu marca, listos para publicar en tus redes.',
-    points: ['Anuncios cortos', 'Reels', 'Presentaciones de producto'],
+    points: ['Reels', 'Spots publicitarios', 'Videos de producto'],
   },
 ]
 
@@ -105,7 +105,7 @@ export const AI_FOR_BUSINESS = {
   intro: 'Bots, automatización y contenido con IA para talleres, comercios y pymes de Monterrey.',
   examples: [
     {
-      title: 'Bot de WhatsApp que cotiza y agenda',
+      title: 'Chatbot de WhatsApp que cotiza y agenda',
       text: 'Contesta a tus clientes las 24 horas, les da precios de tu catálogo y agenda citas dentro de tu horario.',
     },
     {
@@ -124,11 +124,11 @@ export const AI_FOR_BUSINESS = {
 }
 
 export const AI_VIDEOS = {
-  intro: 'Producimos videos con IA para tu marca: anuncios cortos, reels y presentaciones de producto.',
+  intro: 'Producimos videos con IA para tu marca: spots publicitarios, reels y videos de producto.',
   kinds: [
-    { title: 'Anuncios cortos', text: 'Un mensaje directo para promocionar tu negocio, una oferta o un servicio.' },
+    { title: 'Spots publicitarios', text: 'Un mensaje directo para promocionar tu negocio, una oferta o un servicio.' },
     { title: 'Reels', text: 'Videos verticales para Instagram, Facebook y TikTok.' },
-    { title: 'Presentaciones de producto', text: 'Muestra qué hace tu producto y por qué conviene.' },
+    { title: 'Videos de producto', text: 'Muestra qué hace tu producto y por qué conviene.' },
   ],
   howTo: [
     'Nos escribes por WhatsApp qué quieres comunicar y dónde lo vas a publicar.',

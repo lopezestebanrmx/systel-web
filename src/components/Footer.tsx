@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="grid content-start gap-4">
           <img src="/brand/systel-firma-claro.svg" alt="Systel MTY" width={179} height={48} className="h-12 w-auto justify-self-start" />
-          <p className="max-w-sm text-muted">{TAGLINE}: sitios, sistemas y apps a la medida, diseño, bots con IA y videos con IA. También reparamos celulares a domicilio.</p>
+          <p className="max-w-sm text-muted">{TAGLINE}: desarrollo web, software a la medida, branding y diseño UI/UX, chatbots con IA y producción de videos con IA. También reparamos celulares a domicilio.</p>
         </div>
         <div className="grid content-start gap-2">
           <h2 className="label-mono text-muted">Contacto</h2>

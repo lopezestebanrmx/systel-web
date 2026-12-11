@@ -64,7 +64,7 @@ export const PAGES: Record<PageId, { path: string; title: string; description: s
     path: '/',
     title: `${BRAND} · ${TAGLINE}`,
     description:
-      'Estudio de desarrollo y diseño en Monterrey: sitios, sistemas y apps a la medida, bots de WhatsApp con IA y videos con IA. También reparamos celulares a domicilio.',
+      'Estudio de desarrollo de software y diseño en Monterrey: desarrollo web, software a la medida, branding y diseño UI/UX, chatbots de WhatsApp con IA y videos con IA. También reparamos celulares a domicilio.',
   },
   repair: {
     path: '/reparacion',
