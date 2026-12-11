@@ -36,7 +36,7 @@ export type StudioService = {
   points: string[]
   line: SalesTopic
   id?: string
-  /** Extra block inside the card's "Ver qué incluye" details, under its points. */
+  /** Extra block inside the service's row, under its points. */
   more?: { summary: string; ordered?: boolean; items: string[] }
 }
 
