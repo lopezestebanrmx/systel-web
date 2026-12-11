@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
+import { ProjectShot } from '@/components/ProjectShot'
 import { ProjectCta } from '@/sections/ProjectCta'
 import { FIXFLOW_PROJECT, OTHER_PROJECTS, PROJECTS_INTRO, type Project } from '@/content/projects'
 import { BRAND, ELMAGIC_URL } from '@/site'
@@ -11,6 +12,7 @@ function ProjectCard({ project, Icon, children }: { project: Project; Icon: Luci
   return (
     <article id={project.id} aria-labelledby={`${project.id}-titulo`} className="card relative flex scroll-mt-18 flex-col gap-5 p-6 sm:p-8">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-cian to-cobalto" />
+      <ProjectShot image={project.image} sizes="(min-width: 1152px) 330px, (min-width: 1024px) 30vw, calc(100vw - 82px)" />
       <div className="flex items-start justify-between gap-3">
         <div className="grid gap-1">
           <p className="label-mono text-accent">{project.kind}</p>
