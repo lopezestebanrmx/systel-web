@@ -5,29 +5,46 @@ import { WhatsAppButton } from '@/components/WhatsAppButton'
 
 const ICONS = [Code2, PenTool, Bot, Clapperboard]
 
-/** A card's extra detail (what the old IA / Videos sections said), closed by default. Native <details>, no JS. */
-function More({ more }: { more: NonNullable<StudioService['more']> }) {
-  const List = more.ordered ? 'ol' : 'ul'
+function Items({ items, ordered }: { items: string[]; ordered?: boolean }) {
+  const List = ordered ? 'ol' : 'ul'
+  return (
+    <List className="grid gap-2.5">
+      {items.map((item, i) => (
+        <li key={item} className="grid grid-cols-[1.5rem_1fr] gap-1.5">
+          {ordered ? (
+            <span className="font-mono font-medium text-accent" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          ) : (
+            <Check className="mt-1 size-4 text-accent" aria-hidden />
+          )}
+          <span>{item}</span>
+        </li>
+      ))}
+    </List>
+  )
+}
+
+/**
+ * Everything beyond the title and one line, closed by default (owner, 2026-12-11: fewer words at first
+ * sight): what the service includes and, on two cards, examples or how to order. Native <details>, no JS.
+ */
+function Includes({ service }: { service: StudioService }) {
   return (
     <details className="group border-t border-line pt-3">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-accent [&::-webkit-details-marker]:hidden">
-        {more.summary}
+        Ver qué incluye
         <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
-      <List className="mt-2 grid gap-2.5 text-sm text-muted">
-        {more.items.map((item, i) => (
-          <li key={item} className="grid grid-cols-[1.5rem_1fr] gap-1.5">
-            {more.ordered ? (
-              <span className="font-mono font-medium text-accent" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            ) : (
-              <Check className="mt-0.5 size-4 text-accent" aria-hidden />
-            )}
-            <span>{item}</span>
-          </li>
-        ))}
-      </List>
+      <div className="mt-2 grid gap-4">
+        <Items items={service.points} />
+        {service.more && (
+          <div className="grid gap-2.5 border-t border-line pt-3 text-sm text-muted">
+            <p className="label-mono text-accent">{service.more.summary}</p>
+            <Items items={service.more.items} ordered={service.more.ordered} />
+          </div>
+        )}
+      </div>
     </details>
   )
 }
@@ -58,15 +75,7 @@ export function StudioServices() {
               </span>
               <h3 className="text-3xl font-semibold">{service.title}</h3>
               <p className="text-muted">{service.text}</p>
-              <ul className="mb-1 grid gap-2.5 pt-1">
-                {service.points.map((point) => (
-                  <li key={point} className="grid grid-cols-[1.25rem_1fr] gap-2.5">
-                    <Check className="mt-1 size-4 text-accent" aria-hidden />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              {service.more && <More more={service.more} />}
+              <Includes service={service} />
               <WhatsAppButton topic={service.line} variant="secondary" size="sm" className="mt-auto w-full">
                 Cotiza por WhatsApp
               </WhatsAppButton>

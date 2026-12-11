@@ -36,6 +36,7 @@ export type StudioService = {
   points: string[]
   line: SalesTopic
   id?: string
+  /** Extra block inside the card's "Ver qué incluye" details, under its points. */
   more?: { summary: string; ordered?: boolean; items: string[] }
 }
 
@@ -59,7 +60,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     points: ['Chatbots para WhatsApp', 'Automatización de procesos', 'Notificaciones automáticas a clientes'],
     line: 'ventas-ia',
     more: {
-      summary: 'Ver ejemplos',
+      summary: 'Ejemplos',
       items: [
         'Un chatbot de WhatsApp que contesta las 24 horas, da precios de tu catálogo y agenda citas en tu horario.',
         'Inventario y punto de venta: piezas, ventas y corte de caja desde el celular o la computadora.',
@@ -75,7 +76,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     points: ['Reels', 'Spots publicitarios', 'Videos de producto'],
     line: 'ventas-videos',
     more: {
-      summary: 'Cómo pedir tu video',
+      summary: 'Cómo pedirlo',
       ordered: true,
       items: [
         'Nos escribes por WhatsApp qué quieres comunicar y dónde lo vas a publicar.',
