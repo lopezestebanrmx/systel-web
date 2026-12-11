@@ -61,16 +61,9 @@ export const FIXFLOW = {
  * The R5 story video (Products, between the FixFlow card and "otros negocios"). Files in public/video
  * (`npm run video`); the transcript matches the approved script and r5-asistente.vtt word for word.
  */
+/** The R5 video, first thing in the hero (owner, 2026-12-11). Transcript = the approved script, word for word. */
 export const R5_VIDEO = {
-  label: 'Video · Asistente R5',
-  title: 'Lo que hace un asistente integrado',
-  text: 'R5 cuenta en menos de 30 segundos lo que puede hacer un asistente en tu negocio.',
-  points: [
-    'Contesta al momento, de día o de noche',
-    'Explica tus servicios, precios y horarios',
-    'Agenda citas y guarda los datos de cada cliente',
-    'Te pasa la conversación cuando hace falta una persona',
-  ],
+  label: 'Video: R5, el asistente de Systel, cuenta lo que hace un asistente en tu negocio',
   note: 'Animación con datos de ejemplo.',
   transcript: [
     'Hola, soy R5.',
