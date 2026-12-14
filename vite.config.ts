@@ -20,7 +20,7 @@ function checkChatCsp() {
 
 /**
  * The chat's bot URL: CHAT_URL in production. In dev only, CHAT_DEV_URL (for example http://localhost:8787,
- * the local bot of the asistente repo) previews the chat while CHAT_URL is still null.
+ * the local bot of the asistente repo) points the dev chat at that bot instead.
  */
 let chatUrl: string | null = CHAT_URL
 
@@ -93,7 +93,7 @@ function siteMeta(): Plugin {
 
   export default defineConfig(({ command, isSsrBuild }) => {
     if (command === 'build') checkChatCsp()
-    else chatUrl = CHAT_URL ?? process.env.CHAT_DEV_URL ?? null
+    else chatUrl = process.env.CHAT_DEV_URL ?? CHAT_URL
     return {
     plugins: [react(), tailwindcss(), siteMeta()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },

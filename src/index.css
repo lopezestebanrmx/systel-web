@@ -183,7 +183,7 @@
   .rc-tip {
     position: fixed;
     right: 7.25rem;
-    bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 4rem);
+    bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 1.75rem);
     z-index: 40;
     max-width: 14rem;
     padding: 0.625rem 0.875rem;
@@ -392,7 +392,7 @@
     }
     .rc-tip {
       right: 5.75rem;
-      bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 3rem);
+      bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 1.25rem);
       max-width: calc(100vw - 7rem);
     }
     .rc-r5 .rc-panel {

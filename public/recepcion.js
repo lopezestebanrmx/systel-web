@@ -179,7 +179,8 @@
       tip.type = 'button'
       tip.hidden = true
       document.body.append(tip)
-      bot = R5.mount(host, { theme: 'light', bubble: false, poke: false, track: true })
+      bot = R5.mount(host, { theme: 'light', bubble: false, poke: false, track: true, sign: '¡Tócame!' })
+      bot.sign(true)
     } else {
       launcher.append(icon(CHAT_ICON), el('span', 'rc-bubble-text', 'Escríbenos'))
     }
@@ -322,6 +323,7 @@
       launcher.setAttribute('aria-expanded', String(yes))
       document.documentElement.classList.toggle('rc-open', yes)
       if (tip) tip.hidden = true
+      if (bot) bot.sign(!yes) // the "¡Tócame!" sign goes down while the chat is open
       if (yes) {
         sound.unlock()
         sound.hello()

@@ -82,7 +82,18 @@
   }
 
   /* SVG completo del personaje. id evita choques de <defs> con varios R5 en la misma página. */
-  function robot(P, id, k) {
+  const escText = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  /* A little sign on a stick, held up by the left hand (hand at 100,356 before it moves). Shown with bot.sign(true). */
+  function signBoard(P, text) {
+    return `<g class="r5-sign" transform="rotate(-5 100 70)">
+<rect x="94" y="120" width="12" height="230" rx="5" fill="${P.tool}"/>
+<rect x="-125" y="-20" width="450" height="150" rx="28" fill="${P.shellA}" stroke="${P.line}" stroke-width="8"/>
+<text x="100" y="86" text-anchor="middle" font-family="Saira Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="92" fill="${P.line}">${escText(text)}</text>
+</g>`;
+  }
+
+  function robot(P, id, k, sign) {
     k = k || 'listo';
     const [l, r] = eyesOf(k), hx = `r5hx${id}`, u = (n, t, f, s, w) =>
       `<use href="#${hx}" transform="${t}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${w}"` : ''}${n ? ` class="${n}"` : ''}/>`;
@@ -108,7 +119,7 @@ ${ISO.map(p => `<polygon points="${p}"/>`).join('')}
 <circle cx="60" cy="60" r="4.2" fill="${P.socket}" stroke="none"/>
 </g>
 </g>
-<g class="r5-hand r5-hand-l"><g>${u('', 'translate(100,356) scale(24)', `url(#r5s${id})`, P.line, '.12')}${u('', 'translate(100,356) scale(9)', 'none', P.hi, '.18')}</g></g>
+<g class="r5-hand r5-hand-l"><g>${sign ? signBoard(P, sign) : ''}${u('', 'translate(100,356) scale(24)', `url(#r5s${id})`, P.line, '.12')}${u('', 'translate(100,356) scale(9)', 'none', P.hi, '.18')}</g></g>
 <g class="r5-hand r5-hand-r"><g>
 <g class="r5-tool"><rect x="296" y="300" width="7" height="48" rx="2" fill="${P.tool}"/><path d="M296 300 L299.5 286 L303 300 Z" fill="${P.toolTip}"/><rect x="294" y="344" width="11" height="22" rx="3" fill="${P.line}"/></g>
 ${u('', 'translate(300,356) scale(24)', `url(#r5s${id})`, P.line, '.12')}${u('', 'translate(300,356) scale(9)', 'none', P.hi, '.18')}
@@ -159,7 +170,7 @@ ${mouth(STATES[k].m, P, 'class="r5-mouth"')}</g>
 
     function render() {
       P = THEMES[theme];
-      fig.innerHTML = robot(P, id, cur);
+      fig.innerHTML = robot(P, id, cur, opts.sign);
       svg = fig.firstElementChild;
       look = svg.querySelector('.r5-look'); head = svg.querySelector('.r5-head');
       blink = svg.querySelector('.r5-blink'); mouthEl = svg.querySelector('.r5-mouth');
@@ -224,6 +235,8 @@ ${mouth(STATES[k].m, P, 'class="r5-mouth"')}</g>
     return {
       el: host,
       set, say, poke,
+      /* Raises (true) or lowers (false) the sign given as opts.sign. */
+      sign(on) { host.classList.toggle('r5-hold', Boolean(on && opts.sign)); },
       /* Mouth moves (no text) while on: the chat types the reply itself. */
       talk(on) {
         stopTalk();
