@@ -6,7 +6,7 @@
 import { CHAT_URL, CONTACT_EMAIL, LEGAL_NAME, OWNER_LEGAL_NAME } from '@/site'
 
 /** Set to the day the chat goes live, together with CHAT_URL. */
-const CHAT_PRIVACY_UPDATED = 'PENDIENTE: fecha en que se activa el chat'
+const CHAT_PRIVACY_UPDATED = '14 de diciembre de 2026'
 
 if (CHAT_URL && CHAT_PRIVACY_UPDATED.startsWith('PENDIENTE')) {
   throw new Error('CHAT_URL is set: put the date the chat goes live in CHAT_PRIVACY_UPDATED')
@@ -25,9 +25,9 @@ const CHAT_SECTIONS = [
   {
     title: 'Qué datos recopila este sitio',
     paragraphs: [
-      `El sitio no usa cookies ni herramientas de analítica. Lo único que guarda datos es el chat del sitio, un asistente automático con inteligencia artificial, y solo si escribes en él.`,
+      `El sitio no usa cookies ni herramientas de analítica. Lo único que guarda datos es el chat del sitio, R5.0, un asistente automático con inteligencia artificial, y solo si escribes en él.`,
       'Guardamos lo que escribes en el chat para contestarte y para revisar que el asistente responda bien. Si nos das tu nombre y tu número de WhatsApp y aceptas que los guardemos, los usamos solo para contactarte sobre tu proyecto.',
-      'Mientras tienes abierta la pestaña, tu navegador guarda la conversación para que puedas continuarla si cambias de página. No es una cookie y se borra al cerrar la pestaña.',
+      'Mientras tienes abierta la pestaña, tu navegador guarda la conversación para que puedas continuarla si cambias de página. No es una cookie y se borra al cerrar la pestaña. Si silencias a R5.0, tu navegador recuerda solo esa preferencia, sin ningún dato tuyo.',
       'Por favor no escribas en el chat datos sensibles, como información de salud, datos bancarios o contraseñas.',
     ],
   },

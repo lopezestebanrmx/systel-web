@@ -43,7 +43,7 @@ export const AI_WORKSHOP_URL: string | null = null
  * keeps saying the site collects nothing. Turning it on also needs that origin in vercel.json's
  * connect-src (the build checks it) and the date in CHAT_PRIVACY_UPDATED (src/content/privacy.ts).
  */
-export const CHAT_URL: string | null = null
+export const CHAT_URL: string | null = 'https://asistente.systelmty.com'
 export const CONTACT_EMAIL = 'systel.ventas@gmail.com'
 
 export const HOURS_LABEL = 'Lunes a sábado, 10:00 a 19:00'
