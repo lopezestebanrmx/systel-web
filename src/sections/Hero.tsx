@@ -32,7 +32,7 @@ export function Hero() {
         <R5Video className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" />
         <div className="grid content-start gap-6 lg:col-start-1 lg:row-start-2">
           <p className="max-w-2xl text-lg text-muted sm:text-xl">{STUDIO_HERO.lead}</p>
-          {/* The hero's call to action: one tap opens the sales WhatsApp with what the visitor wants. */}
+          {/* "¿Qué necesitas?": one tap jumps to the information the visitor wants (no WhatsApp here). */}
           <QuickPick title={STUDIO_QUICK_PICK.title} options={[...STUDIO_QUICK_PICK.options]} />
           <a href="#productos" className="inline-flex min-h-11 w-fit items-center font-semibold text-accent hover:text-accent-hover">
             Ver productos ↓

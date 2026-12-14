@@ -12,15 +12,16 @@ export const STUDIO_HERO = {
   lead: 'Páginas web, sistemas, chatbots de WhatsApp y videos para tu negocio. Te mostramos avances mientras lo construimos.',
 }
 
-/** The hero's "¿Qué necesitas?": each option opens the sales WhatsApp with its own message. */
+/** The hero's "¿Qué necesitas?": each option jumps to the information it names on the page. */
 export const STUDIO_QUICK_PICK = {
   title: '¿Qué necesitas?',
   options: [
-    { label: 'Página web', line: 'ventas-web' },
-    { label: 'Sistema para mi negocio', line: 'ventas-sistema' },
-    { label: 'Chatbot de WhatsApp', line: 'ventas-chatbot' },
-    { label: 'Video para redes', line: 'ventas-videos' },
-    { label: 'Otra cosa', line: 'ventas' },
+    // In-page links, not WhatsApp (owner, 2026-12-14): each one lands on the information it names.
+    { label: 'Página web', href: '#desarrollo' },
+    { label: 'Sistema para mi negocio', href: '#otros-negocios' },
+    { label: 'Chatbot de WhatsApp', href: '#ia' },
+    { label: 'Video para redes', href: '#videos' },
+    { label: 'Otra cosa', href: '#servicios' },
   ],
 } as const
 
@@ -42,6 +43,7 @@ export type StudioService = {
 
 export const STUDIO_SERVICES: StudioService[] = [
   {
+    id: 'desarrollo',
     title: 'Desarrollo de software',
     text: 'Construimos el software que tu negocio usa todos los días, a la medida de cómo trabajas.',
     points: ['Desarrollo web y landing pages', 'Software a la medida: reservas, CRM, punto de venta e inventario', 'Aplicaciones web y videojuegos para navegador'],

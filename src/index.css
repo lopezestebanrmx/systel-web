@@ -91,6 +91,16 @@
 }
 
 /*
+ * A service card reached from the hero's "¿Qué necesitas?" (/#ia, /#videos…) shows its content even
+ * though it is closed, so the visitor lands on the information, not on a bare title. No JS: browsers
+ * without ::details-content just land on the highlighted card.
+ */
+details:target::details-content {
+  content-visibility: visible;
+  block-size: auto;
+}
+
+/*
  * Site chat with R5.0, its mascot (public/recepcion.js + public/r5/; only when CHAT_URL is set). Plain
  * classes because the script builds its own DOM and the CSP forbids inline styles. Same tokens as the rest
  * of the site; R5's own colors live in public/r5/r5.js (light theme: cian only as eyes and lines).

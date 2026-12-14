@@ -44,7 +44,7 @@ export function StudioServices() {
         {STUDIO_SERVICES.map((service, i) => {
           const Icon = ICONS[i]
           return (
-            <details key={service.title} id={service.id} name="servicio" className="group card relative scroll-mt-18 open:border-accent/40">
+            <details key={service.title} id={service.id} name="servicio" className="group card relative scroll-mt-18 open:border-accent/40 target:border-accent target:ring-2 target:ring-accent/25">
               {/* Old anchor of the former "Software e IA" section, so shared /#software links still land here. */}
               {service.id === 'ia' && <span id="software" className="absolute -top-18" aria-hidden="true" />}
               <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
@@ -52,7 +52,7 @@ export function StudioServices() {
                   <Icon className="size-5 text-accent" aria-hidden />
                 </span>
                 <h3 className="font-display text-2xl leading-tight font-semibold text-ink-strong">{service.title}</h3>
-                <ChevronDown className="ml-auto size-5 shrink-0 text-accent transition-transform group-open:rotate-180" aria-hidden />
+                <ChevronDown className="ml-auto size-5 shrink-0 text-accent transition-transform group-open:rotate-180 group-target:rotate-180" aria-hidden />
               </summary>
               <div className="grid gap-4 px-5 pb-5">
                 <p className="text-muted">{service.text}</p>
