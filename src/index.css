@@ -91,8 +91,9 @@
 }
 
 /*
- * Site chat (public/recepcion.js; only when CHAT_URL is set). Plain classes because the script builds
- * its own DOM and the CSP forbids inline styles. Same tokens as the rest of the site.
+ * Site chat with R5.0, its mascot (public/recepcion.js + public/r5/; only when CHAT_URL is set). Plain
+ * classes because the script builds its own DOM and the CSP forbids inline styles. Same tokens as the rest
+ * of the site; R5's own colors live in public/r5/r5.js (light theme: cian only as eyes and lines).
  */
 /* The bubble takes the floating WhatsApp button's corner on phones. Unlayered, so it beats the button's `grid` utility. */
 .rc-on [data-floating-wa] {
@@ -130,6 +131,77 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  /* R5.0 standing in the corner: the launcher. Its figure is the r5.js SVG (viewBox 400×480). */
+  .rc-mascot {
+    position: fixed;
+    right: 0.75rem;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    width: 6rem;
+    height: 7.75rem;
+    padding: 0;
+    border-radius: 1.5rem;
+    background: none;
+    cursor: pointer;
+    --r5-min: 0;
+  }
+  .rc-mascot:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .rc-figure {
+    position: absolute;
+    inset: 0 0 1.25rem;
+    transition: transform 200ms ease-out;
+  }
+  .rc-figure > .r5 {
+    height: 100%;
+  }
+  .rc-mascot:hover .rc-figure {
+    transform: translateY(-4px) scale(1.04);
+  }
+  .rc-figure .r5-fig > svg {
+    filter: drop-shadow(0 10px 14px rgba(11, 18, 32, 0.18));
+  }
+  .rc-tag {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -4px rgba(38, 89, 230, 0.6);
+  }
+  /* "¡Hola! Soy R5.0…": a speech bubble next to the mascot, once per visit. */
+  .rc-tip {
+    position: fixed;
+    right: 7.25rem;
+    bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 4rem);
+    z-index: 40;
+    max-width: 14rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-ink-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    box-shadow: 0 12px 28px -10px rgba(11, 18, 32, 0.3);
+    cursor: pointer;
+    animation: rc-pop 300ms ease-out;
+  }
+  .rc-tip[hidden] {
+    display: none;
+  }
   .rc-panel {
     position: fixed;
     right: 1rem;
@@ -145,8 +217,31 @@
     box-shadow: 0 24px 48px -16px rgba(11, 18, 32, 0.35);
     overflow: hidden;
   }
+  .rc-r5 .rc-panel {
+    bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 8.25rem);
+    height: min(34rem, calc(100dvh - 10rem));
+  }
   .rc-panel[hidden] {
     display: none;
+  }
+  .rc-who {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+  }
+  .rc-avatar {
+    flex: none;
+    width: 2.5rem;
+    height: 2.25rem;
+  }
+  .rc-avatar svg {
+    width: 100%;
+    height: 100%;
+  }
+  .rc-tools {
+    display: flex;
+    flex: none;
+    gap: 0.25rem;
   }
   .rc-head {
     display: flex;
@@ -216,7 +311,23 @@
     color: var(--color-on-accent);
   }
   .rc-typing {
-    color: var(--color-muted);
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+  .rc-typing span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--color-muted);
+    animation: rc-dot 1s infinite;
+  }
+  .rc-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .rc-typing span:nth-child(3) {
+    animation-delay: 0.3s;
   }
   .rc-form {
     display: flex;
@@ -268,6 +379,44 @@
       width: 3.5rem;
       padding: 0;
       justify-content: center;
+    }
+    .rc-mascot {
+      width: 4.75rem;
+      height: 6.25rem;
+    }
+    .rc-figure {
+      bottom: 1.125rem;
+    }
+    .rc-tag {
+      font-size: 0.8125rem;
+    }
+    .rc-tip {
+      right: 5.75rem;
+      bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 3rem);
+      max-width: calc(100vw - 7rem);
+    }
+    .rc-r5 .rc-panel {
+      bottom: calc(max(0.5rem, env(safe-area-inset-bottom)) + 6.75rem);
+      height: calc(100dvh - 8rem);
+    }
+  }
+  @keyframes rc-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+    }
+  }
+  @keyframes rc-dot {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rc-tip,
+    .rc-typing span,
+    .rc-figure {
+      animation: none;
+      transition: none;
     }
   }
 }
